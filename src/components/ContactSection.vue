@@ -15,7 +15,7 @@ function handleCopyEmail(): void {
 </script>
 
 <template>
-  <section id="contato" class="scroll-mt-20 py-16 sm:py-24">
+  <section id="contato" class="scroll-mt-20 pt-20 pb-28 sm:pt-28 sm:pb-36">
     <div v-reveal class="pixel-panel relative mt-8 p-7 sm:p-11 lg:p-12">
       <!-- Cozy pixel book stack resting on top edge (single continuous rope cat lands right nearby!) -->
       <div class="absolute right-6 bottom-full -mb-[3px] sm:right-10" aria-hidden="true">

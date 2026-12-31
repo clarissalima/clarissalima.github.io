@@ -35,6 +35,9 @@ watch([scrollY, activeSection], () => {
   }
 })
 
+// Auto-invert tuxedo cat whenever Manual Night Mode is on OR when scrolling into dusk/night biomes!
+const useInvertedCat = computed(() => isDark.value || scrollProgress.value >= 0.56)
+
 // Single continuous cat from 0% to 100% — NEVER disappears!
 const catTopPercent = computed(() => {
   // Maps scrollProgress 0..1 smoothly from 3% (hooked at top) to 89% (resting at bottom)
@@ -163,7 +166,7 @@ onBeforeUnmount(() => {
           <div :class="[isHopping ? 'cat-hop' : scrollProgress < 0.04 ? 'gentle-bob' : '']">
             <PixelCat
               :pose="catPose"
-              :is-dark="isDark"
+              :is-dark="useInvertedCat"
               :size="52"
               class="h-8 w-8 sm:h-11 sm:w-11 xl:h-[52px] xl:w-[52px]"
             />

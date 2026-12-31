@@ -13,17 +13,17 @@ const visibleGroups = computed(() => {
 </script>
 
 <template>
-  <section id="habilidades" class="scroll-mt-20 border-b border-line py-16 sm:py-20">
-    <div v-reveal class="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+  <section id="habilidades" class="scroll-mt-20 py-20 sm:py-28">
+    <div v-reveal class="pixel-panel mb-8 flex flex-col justify-between gap-5 p-5 sm:p-6 lg:flex-row lg:items-end">
       <div>
-        <div class="mb-2.5 flex items-center gap-2.5">
+        <div class="mb-2 flex items-center gap-2.5">
           <PixelIcons name="star" :size="18" />
           <p class="font-pixel text-[11px] tracking-wider text-subtle uppercase">
             04 · Stack técnica
           </p>
         </div>
         <h2
-          class="font-display text-3xl font-medium tracking-[-0.02em] text-ink sm:text-[2.35rem] sm:leading-[1.12]"
+          class="font-display text-3xl font-medium tracking-[-0.02em] text-ink sm:text-[2.25rem] sm:leading-[1.12]"
         >
           Habilidades &amp; <em class="italic text-accent">Ferramentas</em>
         </h2>
@@ -63,12 +63,12 @@ const visibleGroups = computed(() => {
     >
       <div
         :key="activeTab"
-        class="grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-2"
+        class="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6"
       >
         <div
           v-for="group in visibleGroups"
           :key="group.id"
-          class="border-t-2 border-line-strong pt-5"
+          class="pixel-panel p-5 sm:p-6"
         >
           <div class="mb-2 flex items-baseline justify-between gap-4">
             <h3 class="font-display text-xl font-medium tracking-[-0.015em] text-ink sm:text-[1.4rem]">

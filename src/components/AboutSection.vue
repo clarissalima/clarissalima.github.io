@@ -8,10 +8,10 @@ const { isDark } = useTheme()
 </script>
 
 <template>
-  <section id="sobre" class="scroll-mt-20 border-b border-line py-16 sm:py-20">
-    <div v-reveal class="mb-8 flex items-center gap-2.5">
+  <section id="sobre" class="scroll-mt-20 py-20 sm:py-28">
+    <div v-reveal class="mb-7 inline-flex items-center gap-2.5 pixel-panel px-4 py-2">
       <PixelIcons name="sprout" :size="18" />
-      <p class="font-pixel text-[11px] tracking-wider text-subtle uppercase">
+      <p class="font-pixel text-[11px] tracking-wider text-ink uppercase">
         01 · Sobre mim
       </p>
     </div>

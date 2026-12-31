@@ -67,8 +67,8 @@ onBeforeUnmount(() => {
     class="sticky top-0 z-40 border-b-2 transition-colors duration-200"
     :class="
       isScrolled
-        ? 'border-line-strong/80 bg-paper/95 backdrop-blur-md'
-        : 'border-line bg-paper/90 backdrop-blur-sm'
+        ? 'border-line-strong/80 bg-paper/88 backdrop-blur-md'
+        : 'border-line/70 bg-paper/78 backdrop-blur-sm'
     "
   >
     <!-- Golden farm progress bar -->

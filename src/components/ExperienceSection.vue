@@ -19,10 +19,10 @@ const lineProgress = computed(() => {
 </script>
 
 <template>
-  <section id="experiencia" class="scroll-mt-20 border-b border-line py-16 sm:py-20">
-    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+  <section id="experiencia" class="scroll-mt-20 py-20 sm:py-28">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
       <div class="lg:col-span-4">
-        <div v-reveal class="lg:sticky lg:top-28">
+        <div v-reveal class="pixel-panel p-6 lg:sticky lg:top-24">
           <div class="mb-2.5 flex items-center gap-2.5">
             <PixelIcons name="book" :size="18" />
             <p class="font-pixel text-[11px] tracking-wider text-subtle uppercase">
@@ -30,7 +30,7 @@ const lineProgress = computed(() => {
             </p>
           </div>
           <h2
-            class="font-display mb-4 text-3xl font-medium tracking-[-0.02em] text-ink sm:text-[2.35rem] sm:leading-[1.12]"
+            class="font-display mb-3 text-3xl font-medium tracking-[-0.02em] text-ink sm:text-[2.2rem] sm:leading-[1.12]"
           >
             Experiência &amp; <em class="italic text-accent">Formação</em>
           </h2>
@@ -43,22 +43,22 @@ const lineProgress = computed(() => {
       <div class="lg:col-span-8">
         <div ref="timelineRef" class="relative pl-6 sm:pl-8">
           <!-- Scroll-drawn vertical green vine/wood rule -->
-          <div class="absolute top-0 bottom-0 left-0 w-[3px] rounded-full bg-line" aria-hidden="true">
+          <div class="absolute top-0 bottom-0 left-0 w-[4px] rounded-full bg-surface-subtle/90 shadow-sm" aria-hidden="true">
             <div
               class="h-full w-full origin-top rounded-full bg-accent transition-transform duration-150"
               :style="{ transform: `scaleY(${lineProgress.toFixed(4)})` }"
             ></div>
           </div>
 
-          <div class="divide-y divide-line border-t-2 border-b-2 border-line">
+          <div class="space-y-4">
             <article
               v-for="(experience, idx) in EXPERIENCES"
               :key="experience.id"
-              v-reveal="idx * 70"
-              class="relative py-7 sm:py-8"
+              v-reveal="idx * 55"
+              class="pixel-panel relative p-5 sm:p-6"
             >
               <span
-                class="absolute top-8.5 -left-[28px] h-2.5 w-2.5 border-2 border-ink bg-gold sm:-left-[36px]"
+                class="absolute top-7 -left-[29px] h-2.5 w-2.5 border-2 border-ink bg-gold sm:-left-[37px]"
                 aria-hidden="true"
               ></span>
 

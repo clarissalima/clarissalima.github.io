@@ -121,7 +121,7 @@ onBeforeUnmount(() => {
         >
           <div
             ref="dialogRef"
-            class="pixel-panel flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden bg-surface"
+            class="pixel-panel-solid flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden"
           >
             <div class="flex shrink-0 items-start justify-between gap-4 border-b-2 border-line bg-surface px-6 pt-6 pb-5 sm:px-9 sm:pt-8">
               <div>

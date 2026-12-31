@@ -39,17 +39,17 @@ function handleSelect(project: ProjectCase, event: MouseEvent): void {
 </script>
 
 <template>
-  <section id="projetos" class="scroll-mt-20 border-b border-line py-16 sm:py-20">
-    <div v-reveal class="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+  <section id="projetos" class="scroll-mt-20 py-20 sm:py-28">
+    <div v-reveal class="pixel-panel mb-8 flex flex-col justify-between gap-5 p-5 sm:p-6 lg:flex-row lg:items-end">
       <div>
-        <div class="mb-2.5 flex items-center gap-2.5">
+        <div class="mb-2 flex items-center gap-2.5">
           <PixelIcons name="chest" :size="18" />
           <p class="font-pixel text-[11px] tracking-wider text-subtle uppercase">
             02 · Trabalhos em destaque
           </p>
         </div>
         <h2
-          class="font-display text-3xl font-medium tracking-[-0.02em] text-ink sm:text-[2.35rem] sm:leading-[1.12]"
+          class="font-display text-3xl font-medium tracking-[-0.02em] text-ink sm:text-[2.25rem] sm:leading-[1.12]"
         >
           Projetos &amp; <em class="italic text-accent">Cases</em>
         </h2>

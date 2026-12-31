@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
 import NavBar from '@/components/NavBar.vue'
+import ImmersiveFarmWorld from '@/components/ImmersiveFarmWorld.vue'
 import HeroSection from '@/components/HeroSection.vue'
 import AboutSection from '@/components/AboutSection.vue'
 import ProjectsSection from '@/components/ProjectsSection.vue'
@@ -30,11 +31,14 @@ async function closeProjectModal(): Promise<void> {
 </script>
 
 <template>
-  <div class="min-h-screen bg-paper text-ink transition-colors duration-250">
+  <div class="relative min-h-screen text-ink transition-colors duration-250">
+    <!-- Fullscreen living 16-bit Stardew world reacting smoothly to scroll -->
+    <ImmersiveFarmWorld />
+
     <NavBar />
 
     <!-- Right padding reserves generous dedicated lane for the continuous rope cat on mobile/tablet -->
-    <main id="conteudo-principal" class="mx-auto max-w-5xl pl-4 pr-14 sm:pl-8 sm:pr-16 xl:px-8">
+    <main id="conteudo-principal" class="relative z-10 mx-auto max-w-5xl pl-4 pr-14 sm:pl-8 sm:pr-16 xl:px-8">
       <HeroSection />
       <AboutSection />
       <ProjectsSection @select="openProjectModal" />
