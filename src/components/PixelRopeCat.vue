@@ -175,9 +175,9 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <!-- Tiny wooden knot / scroll progress readout -->
+    <!-- Tiny crisp scroll progress readout pill (legible over grass, sunset & night!) -->
     <span
-      class="font-pixel mt-1.5 hidden text-[9px] text-subtle tabular-nums sm:block"
+      class="font-pixel mt-1.5 hidden rounded border border-line-strong/80 bg-surface/90 px-1.5 py-0.5 text-[9px] leading-none text-ink tabular-nums shadow-[1px_1px_0_rgba(0,0,0,0.2)] sm:block"
       aria-hidden="true"
     >
       {{ Math.round(scrollProgress * 100) }}%

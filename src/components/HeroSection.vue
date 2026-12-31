@@ -12,7 +12,7 @@ import { PROFILE } from '@/data/portfolio'
     <div class="max-w-2xl">
       <p
         class="pixel-panel font-pixel hero-fade-up mb-5 inline-flex items-center gap-2 px-3 py-1.5 text-[10px] tracking-wide text-ink sm:text-[11px]"
-        style="animation-delay: 40ms"
+        style="animation-delay: 20ms"
       >
         <span>JOÃO PESSOA, PB</span>
         <span aria-hidden="true" class="text-gold">★</span>
@@ -23,7 +23,7 @@ import { PROFILE } from '@/data/portfolio'
         class="font-display mb-3 text-[clamp(2.8rem,7vw,5rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-ink drop-shadow-[0_2px_0_rgba(245,238,219,0.75)] dark-hero-shadow"
       >
         <span class="hero-mask">
-          <span class="hero-line-reveal block" style="animation-delay: 110ms">
+          <span class="hero-line-reveal block" style="animation-delay: 60ms">
             {{ PROFILE.name }}
           </span>
         </span>
@@ -31,14 +31,14 @@ import { PROFILE } from '@/data/portfolio'
 
       <p
         class="hero-fade-up mb-7 inline-block rounded-lg bg-surface/80 px-3 py-1.5 text-base font-medium leading-relaxed text-ink backdrop-blur-[2px] sm:text-lg"
-        style="animation-delay: 200ms"
+        style="animation-delay: 110ms"
       >
         Engenheira de Software Full Stack — <em class="font-display italic">Web, APIs &amp; Qualidade</em>.
       </p>
 
       <div
         class="hero-fade-up flex flex-wrap items-center gap-3"
-        style="animation-delay: 290ms"
+        style="animation-delay: 160ms"
       >
         <a
           v-magnetic="4"
@@ -83,7 +83,7 @@ import { PROFILE } from '@/data/portfolio'
     </div>
 
     <!-- Bottom floating cue leaving the living farm landscape unobstructed -->
-    <div class="hero-fade-up flex items-end justify-end pt-12" style="animation-delay: 440ms">
+    <div class="hero-fade-up flex items-end justify-end pt-12" style="animation-delay: 240ms">
       <p
         class="pixel-panel inline-flex items-center gap-2 px-3 py-1.5 font-pixel text-[9px] text-ink sm:text-[10px]"
       >
