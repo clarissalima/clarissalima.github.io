@@ -157,31 +157,62 @@
   width: min(740px, 100%);
 }
 
-/* Soft atmospheric scrim behind frameless Hero title (zero heavy box!) */
-.hero-scrim {
+/* Handcrafted Stardew Ex-Libris / Bookplate Hero Plaque */
+.hero-crest {
   position: relative;
+  width: min(506px, 100%);
+  border: 2px solid #7D5432;
+  border-radius: 0.9rem;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 252, 242, 0.96) 0%,
+    rgba(247, 237, 213, 0.94) 100%
+  );
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 251, 240, 0.82),
+    inset 0 0 0 5px rgba(188, 144, 78, 0.45),
+    5px 5px 0 rgba(56, 34, 18, 0.28);
+  transition:
+    border-color 240ms ease,
+    background 240ms ease,
+    box-shadow 240ms ease;
 }
 
-.hero-scrim::before {
-  content: "";
+:root[data-theme="dark"] .hero-crest {
+  border-color: #6472A0;
+  background: linear-gradient(
+    180deg,
+    rgba(30, 35, 55, 0.95) 0%,
+    rgba(20, 24, 40, 0.95) 100%
+  );
+  box-shadow:
+    inset 0 0 0 4px rgba(26, 31, 49, 0.86),
+    inset 0 0 0 5px rgba(244, 197, 83, 0.26),
+    5px 5px 0 rgba(7, 9, 20, 0.62);
+}
+
+.hero-crest-rivet {
   position: absolute;
-  inset: -28px -36px;
-  z-index: -1;
+  width: 5px;
+  height: 5px;
+  background-color: #C98B2B;
+  box-shadow: 1px 1px 0 rgba(74, 48, 28, 0.35);
   pointer-events: none;
-  border-radius: 2rem;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, var(--color-paper) 74%, transparent),
-    transparent 100%
-  );
 }
 
-:root[data-theme="dark"] .hero-scrim::before {
-  background: radial-gradient(
-    closest-side,
-    rgba(16, 20, 42, 0.72),
-    transparent 100%
-  );
+:root[data-theme="dark"] .hero-crest-rivet {
+  background-color: #F4C553;
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.55);
+}
+
+.hero-title-ink {
+  color: #23150B;
+  text-shadow: 0 2px 0 rgba(214, 154, 45, 0.24);
+}
+
+:root[data-theme="dark"] .hero-title-ink {
+  color: #FFF8E6;
+  text-shadow: 0 3px 0 rgba(9, 12, 26, 0.88);
 }
 
 /* Smooth Postcard Mode hide/show */
