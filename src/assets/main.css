@@ -113,8 +113,86 @@
 }
 
 :root[data-theme="dark"] .dark-hero-shadow {
-  text-shadow: 0 2px 0 rgba(14, 18, 36, 0.9);
+  text-shadow: 0 3px 0 rgba(14, 18, 36, 0.92), 0 8px 24px rgba(14, 18, 36, 0.65);
   filter: none;
+}
+
+/* Frameless alternating World Stations (Experience Mode: world leads, chrome recedes) */
+.world-station {
+  min-height: 104svh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 5.5rem;
+  padding-bottom: 5.5rem;
+}
+
+@media (min-width: 1024px) {
+  .world-station-flip {
+    justify-content: flex-end;
+  }
+}
+
+.world-station-center {
+  min-height: 92svh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 6rem;
+  padding-bottom: 13rem;
+}
+
+.station-panel {
+  position: relative;
+  width: min(540px, 100%);
+}
+
+.station-panel-wide {
+  position: relative;
+  width: min(620px, 100%);
+}
+
+.station-panel-contact {
+  position: relative;
+  width: min(740px, 100%);
+}
+
+/* Soft atmospheric scrim behind frameless Hero title (zero heavy box!) */
+.hero-scrim {
+  position: relative;
+}
+
+.hero-scrim::before {
+  content: "";
+  position: absolute;
+  inset: -28px -36px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 2rem;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-paper) 74%, transparent),
+    transparent 100%
+  );
+}
+
+:root[data-theme="dark"] .hero-scrim::before {
+  background: radial-gradient(
+    closest-side,
+    rgba(16, 20, 42, 0.72),
+    transparent 100%
+  );
+}
+
+/* Smooth Postcard Mode hide/show */
+.postcard-transition {
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.postcard-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
 }
 
 .pixel-panel-interactive:hover {

@@ -11,9 +11,12 @@ import ContactSection from '@/components/ContactSection.vue'
 import AppFooter from '@/components/AppFooter.vue'
 import ProjectModal from '@/components/ProjectModal.vue'
 import PixelRopeCat from '@/components/PixelRopeCat.vue'
+import WaypointHud from '@/components/WaypointHud.vue'
 import ToastNotification from '@/components/ToastNotification.vue'
+import { useWorldBus } from '@/composables/useWorldBus'
 import type { ProjectCase } from '@/types/portfolio'
 
+const { isPostcardMode } = useWorldBus()
 const selectedProject = ref<ProjectCase | null>(null)
 let lastTriggerElement: HTMLElement | null = null
 
@@ -32,13 +35,18 @@ async function closeProjectModal(): Promise<void> {
 
 <template>
   <div class="relative min-h-screen text-ink transition-colors duration-250">
-    <!-- Fullscreen living 16-bit Stardew world reacting smoothly to scroll -->
+    <!-- Fullscreen living 4-plane 16-bit Stardew world with clickable props -->
     <ImmersiveFarmWorld />
 
+    <!-- Frameless Floating Game HUD -->
     <NavBar />
 
-    <!-- Right padding reserves generous dedicated lane for the continuous rope cat on mobile/tablet -->
-    <main id="conteudo-principal" class="relative z-10 mx-auto max-w-5xl pl-4 pr-14 sm:pl-8 sm:pr-16 xl:px-8">
+    <!-- Alternating World Stations (max-w-6xl gives spacious Left <-> Right framing!) -->
+    <main
+      id="conteudo-principal"
+      class="postcard-transition relative z-10 mx-auto max-w-6xl pl-4 pr-14 sm:pl-8 sm:pr-16 xl:px-12"
+      :class="isPostcardMode ? 'postcard-hidden' : ''"
+    >
       <HeroSection />
       <AboutSection />
       <ProjectsSection @select="openProjectModal" />
@@ -47,8 +55,14 @@ async function closeProjectModal(): Promise<void> {
       <ContactSection />
     </main>
 
-    <AppFooter />
+    <div
+      class="postcard-transition"
+      :class="isPostcardMode ? 'postcard-hidden' : ''"
+    >
+      <AppFooter />
+    </div>
 
+    <WaypointHud />
     <PixelRopeCat />
     <ProjectModal :project="selectedProject" @close="closeProjectModal" />
     <ToastNotification />

@@ -7,6 +7,7 @@ import type {
   ProjectFilterOption,
   SkillGroup,
   SkillTabOption,
+  WorldStation,
 } from '@/types/portfolio'
 
 export const PROFILE: Profile = {
@@ -32,6 +33,63 @@ export const HIGHLIGHTS: HighlightItem[] = [
   { label: 'Formação', value: 'Bacharelado CC · UFPB' },
   { label: 'Idiomas', value: 'PT Nativo · EN Interm. alto' },
   { label: 'Base', value: 'João Pessoa – PB' },
+]
+
+export const WORLD_STATIONS: WorldStation[] = [
+  {
+    id: 'inicio',
+    wp: '00',
+    shortLabel: 'Fazendinha',
+    biomeLabel: 'Manhã na Fazendinha',
+    align: 'left',
+    catSay: 'Miau! Role para viajar pela fazendinha.',
+    dotColor: '#EBB64B',
+  },
+  {
+    id: 'sobre',
+    wp: '01',
+    shortLabel: 'Riacho',
+    biomeLabel: 'Prado & Riacho',
+    align: 'right',
+    catSay: 'Toque na água do riacho pra ver o peixinho!',
+    dotColor: '#6DA35C',
+  },
+  {
+    id: 'projetos',
+    wp: '02',
+    shortLabel: 'Celeiro',
+    biomeLabel: 'Entardecer no Celeiro',
+    align: 'left',
+    catSay: '5 cases reais! Toque na lanterna do celeiro.',
+    dotColor: '#E38A3B',
+  },
+  {
+    id: 'experiencia',
+    wp: '03',
+    shortLabel: 'Floresta',
+    biomeLabel: 'Floresta das Lanternas',
+    align: 'right',
+    catSay: 'Pausa pro livro! Toque nas lanternas da trilha.',
+    dotColor: '#8B7EC4',
+  },
+  {
+    id: 'habilidades',
+    wp: '04',
+    shortLabel: 'Estrelas',
+    biomeLabel: 'Céu das Estrelas',
+    align: 'left',
+    catSay: 'Clique no céu para pedir uma estrela cadente!',
+    dotColor: '#7DA6D8',
+  },
+  {
+    id: 'contato',
+    wp: '05',
+    shortLabel: 'Fogueira',
+    biomeLabel: 'Fogueira sob as Estrelas',
+    align: 'center',
+    catSay: 'Fogueira quentinha! Toque nela ou mande um oi.',
+    dotColor: '#F4C553',
+  },
 ]
 
 export const PROJECT_FILTERS: ProjectFilterOption[] = [

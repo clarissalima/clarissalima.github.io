@@ -2,121 +2,125 @@
 import { computed, ref } from 'vue'
 import PixelIcons from '@/components/PixelIcons.vue'
 import { EDUCATION, EXPERIENCES } from '@/data/portfolio'
-import { useScrollProgress } from '@/composables/useScrollProgress'
+import { useCozyAudio } from '@/composables/useCozyAudio'
 
-const { scrollY } = useScrollProgress()
-const timelineRef = ref<HTMLElement | null>(null)
+const { playClick } = useCozyAudio()
+const activeExpId = ref<string>(EXPERIENCES[0].id)
 
-const lineProgress = computed(() => {
-  void scrollY.value
-  const el = timelineRef.value
-  if (!el || typeof window === 'undefined') return 0
-  const rect = el.getBoundingClientRect()
-  const triggerPoint = window.innerHeight * 0.72
-  const traveled = triggerPoint - rect.top
-  return Math.min(1, Math.max(0, traveled / Math.max(1, rect.height)))
-})
+const activeExperience = computed(
+  () => EXPERIENCES.find((e) => e.id === activeExpId.value) ?? EXPERIENCES[0],
+)
+
+function selectExperience(id: string): void {
+  playClick()
+  activeExpId.value = id
+}
 </script>
 
 <template>
-  <section id="experiencia" class="scroll-mt-20 py-20 sm:py-28">
-    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-      <div class="lg:col-span-4">
-        <div v-reveal class="pixel-panel p-6 lg:sticky lg:top-24">
-          <div class="mb-2.5 flex items-center gap-2.5">
-            <PixelIcons name="book" :size="18" />
-            <p class="font-pixel text-[11px] tracking-wider text-subtle uppercase">
-              03 · Trajetória
-            </p>
-          </div>
-          <h2
-            class="font-display mb-3 text-3xl font-medium tracking-[-0.02em] text-ink sm:text-[2.2rem] sm:leading-[1.12]"
-          >
-            Experiência &amp; <em class="italic text-accent">Formação</em>
-          </h2>
-          <p class="max-w-[34ch] text-sm leading-[1.7] text-muted">
-            Desenvolvimento de sistemas web em produção aliado à pesquisa aplicada em observabilidade de alto volume e engenharia de qualidade.
+  <!-- Station 03 (RIGHT .flip): Compact Trajectory Journal; Twilight Lantern Forest shines on LEFT! -->
+  <section id="experiencia" class="world-station world-station-flip scroll-mt-12">
+    <div v-reveal class="station-panel-wide pixel-panel p-5 sm:p-7">
+      <div class="mb-4 flex items-center justify-between gap-3">
+        <div class="inline-flex items-center gap-2">
+          <PixelIcons name="book" :size="18" />
+          <p class="font-pixel text-[10px] tracking-wider text-subtle uppercase sm:text-[11px]">
+            03 · Trajetória
           </p>
         </div>
+        <span class="font-pixel text-[9px] text-accent uppercase">Floresta</span>
       </div>
 
-      <div class="lg:col-span-8">
-        <div ref="timelineRef" class="relative pl-6 sm:pl-8">
-          <!-- Scroll-drawn vertical green vine/wood rule -->
-          <div class="absolute top-0 bottom-0 left-0 w-[4px] rounded-full bg-surface-subtle/90 shadow-sm" aria-hidden="true">
-            <div
-              class="h-full w-full origin-top rounded-full bg-accent transition-transform duration-150"
-              :style="{ transform: `scaleY(${lineProgress.toFixed(4)})` }"
-            ></div>
-          </div>
+      <h2
+        class="font-display mb-4 text-[clamp(1.85rem,3.4vw,2.6rem)] leading-[1.08] font-medium tracking-[-0.025em] text-ink"
+      >
+        Experiência &amp; <em class="italic text-accent">Formação</em>
+      </h2>
 
-          <div class="space-y-4">
-            <article
-              v-for="(experience, idx) in EXPERIENCES"
-              :key="experience.id"
-              v-reveal="idx * 55"
-              class="pixel-panel relative p-5 sm:p-6"
-            >
-              <span
-                class="absolute top-7 -left-[29px] h-2.5 w-2.5 border-2 border-ink bg-gold sm:-left-[37px]"
-                aria-hidden="true"
-              ></span>
-
-              <div class="mb-2.5 flex flex-col justify-between gap-1.5 sm:flex-row sm:items-baseline">
-                <h3 class="text-base font-bold tracking-tight text-ink sm:text-[1.05rem]">
-                  {{ experience.company }}
-                  <span class="font-normal text-subtle"> — </span>
-                  <span class="font-medium text-ink">{{ experience.role }}</span>
-                </h3>
-                <span class="shrink-0 rounded bg-surface-subtle px-2 py-0.5 font-mono text-[11px] font-medium text-subtle tabular-nums">
-                  {{ experience.period }}
-                </span>
-              </div>
-
-              <p class="max-w-[65ch] text-sm leading-[1.72] text-muted">
-                {{ experience.summary }}
-              </p>
-
-              <ul
-                v-if="experience.highlights && experience.highlights.length > 0"
-                class="mt-4 space-y-2 text-sm leading-[1.65] text-muted"
-              >
-                <li
-                  v-for="highlight in experience.highlights"
-                  :key="highlight"
-                  class="flex items-start gap-2.5"
-                >
-                  <span class="mt-2.5 h-1.5 w-1.5 shrink-0 bg-accent" aria-hidden="true"></span>
-                  <span>{{ highlight }}</span>
-                </li>
-              </ul>
-            </article>
-          </div>
-        </div>
-
-        <!-- Education & Community Block -->
-        <div
-          v-reveal="120"
-          class="pixel-panel mt-8 p-6 sm:p-7"
+      <!-- Compact Role Selector Strip -->
+      <div
+        class="mb-4 grid grid-cols-2 gap-1.5 sm:grid-cols-4"
+        role="group"
+        aria-label="Selecionar experiência profissional"
+      >
+        <button
+          v-for="exp in EXPERIENCES"
+          :key="exp.id"
+          type="button"
+          :aria-pressed="activeExpId === exp.id"
+          class="cursor-pointer rounded-lg px-2.5 py-2 text-left transition-all"
+          :class="
+            activeExpId === exp.id
+              ? 'pixel-btn-primary'
+              : 'pixel-btn bg-surface-subtle text-ink hover:border-accent'
+          "
+          @click="selectExperience(exp.id)"
         >
-          <p class="font-pixel mb-3 text-[10px] tracking-wider text-accent uppercase">
-            ★ Formação &amp; Comunidade
-          </p>
-          <div class="mb-2 flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
-            <h3 class="font-display text-xl font-medium text-ink">
-              {{ EDUCATION.institution }}
+          <span class="font-pixel block truncate text-[9.5px]">{{ exp.company }}</span>
+          <span
+            class="mt-0.5 block truncate font-mono text-[9.5px] opacity-85"
+          >
+            {{ exp.id === 'qstione-jr' ? 'Jr II' : exp.id === 'qstione-estagio' ? 'Estágio' : exp.id === 'rnp' ? 'QA' : 'ULL' }}
+          </span>
+        </button>
+      </div>
+
+      <!-- Active Role Detail Card -->
+      <Transition
+        mode="out-in"
+        enter-active-class="transition duration-180 ease-out"
+        enter-from-class="opacity-0 translate-y-1"
+        enter-to-class="opacity-100 translate-y-0"
+        leave-active-class="transition duration-110 ease-in"
+        leave-from-class="opacity-100"
+        leave-to-class="opacity-0"
+      >
+        <article
+          :key="activeExperience.id"
+          class="mb-5 rounded-xl border-2 border-line bg-paper/95 p-4 sm:p-5"
+        >
+          <div class="mb-2 flex flex-col justify-between gap-1.5 sm:flex-row sm:items-baseline">
+            <h3 class="text-base font-bold tracking-tight text-ink">
+              {{ activeExperience.company }}
+              <span class="font-normal text-subtle"> — </span>
+              <span class="font-medium text-ink">{{ activeExperience.role }}</span>
             </h3>
-            <span class="shrink-0 rounded bg-surface-subtle px-2 py-0.5 font-mono text-[11px] font-medium text-subtle tabular-nums">
-              {{ EDUCATION.period }}
+            <span class="w-fit shrink-0 rounded bg-surface-subtle px-2 py-0.5 font-mono text-[10.5px] font-medium text-subtle tabular-nums">
+              {{ activeExperience.period }}
             </span>
           </div>
-          <p class="mb-2 text-sm font-semibold text-ink">
-            {{ EDUCATION.degree }}
-          </p>
+
           <p class="text-sm leading-[1.68] text-muted">
-            {{ EDUCATION.activities }}
+            {{ activeExperience.summary }}
           </p>
+
+          <ul
+            v-if="activeExperience.highlights && activeExperience.highlights.length > 0"
+            class="mt-3.5 space-y-1.5 text-xs leading-[1.62] text-ink sm:text-[0.83rem]"
+          >
+            <li
+              v-for="highlight in activeExperience.highlights"
+              :key="highlight"
+              class="flex items-start gap-2"
+            >
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-accent" aria-hidden="true"></span>
+              <span>{{ highlight }}</span>
+            </li>
+          </ul>
+        </article>
+      </Transition>
+
+      <!-- Always-visible Academic & Community Footer -->
+      <div class="rounded-xl border border-line bg-surface-subtle/60 p-4">
+        <div class="mb-1 flex flex-wrap items-baseline justify-between gap-2">
+          <p class="font-pixel text-[9.5px] tracking-wider text-accent uppercase">
+            ★ Formação · {{ EDUCATION.period }}
+          </p>
+          <span class="text-xs font-semibold text-ink">{{ EDUCATION.institution }}</span>
         </div>
+        <p class="text-xs leading-relaxed text-muted">
+          <strong class="font-semibold text-ink">{{ EDUCATION.degree }}</strong> — {{ EDUCATION.activities }}
+        </p>
       </div>
     </div>
   </section>

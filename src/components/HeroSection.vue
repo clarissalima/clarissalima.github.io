@@ -1,15 +1,18 @@
 <script setup lang="ts">
 import { ArrowDownRight, ArrowUpRight, Github, Linkedin } from 'lucide-vue-next'
 import { PROFILE } from '@/data/portfolio'
+import { useCozyAudio } from '@/composables/useCozyAudio'
+
+const { playClick } = useCozyAudio()
 </script>
 
 <template>
-  <!-- Open fullscreen sky hero: floats directly over the living pixel-art Stardew world! -->
+  <!-- Station 00 (LEFT): Monumental frameless Hero over morning sky; Farmhouse + Windmill + Chickens shine on RIGHT! -->
   <section
     id="inicio"
-    class="flex min-h-[calc(100svh-4rem)] flex-col justify-between pt-10 pb-10 sm:pt-14 sm:pb-12"
+    class="flex min-h-[100svh] flex-col justify-between pt-24 pb-16 sm:pt-28 sm:pb-16"
   >
-    <div class="max-w-2xl">
+    <div class="station-panel-wide hero-scrim my-auto">
       <p
         class="pixel-panel font-pixel hero-fade-up mb-5 inline-flex items-center gap-2 px-3 py-1.5 text-[10px] tracking-wide text-ink sm:text-[11px]"
         style="animation-delay: 20ms"
@@ -20,7 +23,7 @@ import { PROFILE } from '@/data/portfolio'
       </p>
 
       <h1
-        class="font-display mb-3 text-[clamp(2.8rem,7vw,5rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-ink drop-shadow-[0_2px_0_rgba(245,238,219,0.75)] dark-hero-shadow"
+        class="font-display mb-4 text-[clamp(3rem,7.2vw,5.3rem)] leading-[0.96] font-semibold tracking-[-0.035em] text-ink drop-shadow-[0_2px_0_rgba(245,238,219,0.85)] dark-hero-shadow"
       >
         <span class="hero-mask">
           <span class="hero-line-reveal block" style="animation-delay: 60ms">
@@ -30,20 +33,21 @@ import { PROFILE } from '@/data/portfolio'
       </h1>
 
       <p
-        class="hero-fade-up mb-7 inline-block rounded-lg bg-surface/80 px-3 py-1.5 text-base font-medium leading-relaxed text-ink backdrop-blur-[2px] sm:text-lg"
+        class="font-display hero-fade-up mb-7 max-w-[34ch] text-[clamp(1.2rem,2.1vw,1.65rem)] leading-[1.28] italic text-ink drop-shadow-[0_1px_0_rgba(245,238,219,0.8)] dark-hero-shadow"
         style="animation-delay: 110ms"
       >
-        Engenheira de Software Full Stack — <em class="font-display italic">Web, APIs &amp; Qualidade</em>.
+        Engenheira de Software Full Stack construindo sistemas web, APIs REST e qualidade em produção.
       </p>
 
       <div
-        class="hero-fade-up flex flex-wrap items-center gap-3"
+        class="hero-fade-up flex flex-wrap items-center gap-2.5 sm:gap-3"
         style="animation-delay: 160ms"
       >
         <a
           v-magnetic="4"
           href="#sobre"
-          class="pixel-btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 font-pixel text-[11px] sm:text-xs"
+          class="pixel-btn-primary inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 font-pixel text-[10.5px] sm:text-[11px]"
+          @click="playClick"
         >
           <span>Iniciar jornada</span>
           <ArrowDownRight class="h-3.5 w-3.5" aria-hidden="true" />
@@ -51,9 +55,10 @@ import { PROFILE } from '@/data/portfolio'
 
         <a
           href="#projetos"
-          class="pixel-btn inline-flex items-center gap-2 rounded-lg bg-surface px-4 py-2.5 font-pixel text-[11px] text-ink sm:text-xs"
+          class="pixel-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-surface px-3.5 py-2.5 font-pixel text-[10.5px] text-ink sm:text-[11px]"
+          @click="playClick"
         >
-          <span>Ver projetos</span>
+          <span>Projetos</span>
         </a>
 
         <a
@@ -61,7 +66,7 @@ import { PROFILE } from '@/data/portfolio'
           :href="PROFILE.githubUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="pixel-btn inline-flex items-center gap-1 rounded-lg bg-surface/90 px-3 py-2 text-xs font-semibold text-ink"
+          class="pixel-btn inline-flex items-center gap-1 rounded-lg bg-surface/95 px-3 py-2 text-xs font-semibold text-ink"
         >
           <Github class="h-3.5 w-3.5" aria-hidden="true" />
           <span>GitHub</span>
@@ -73,22 +78,20 @@ import { PROFILE } from '@/data/portfolio'
           :href="PROFILE.linkedinUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="pixel-btn inline-flex items-center gap-1 rounded-lg bg-surface/90 px-3 py-2 text-xs font-semibold text-ink"
+          class="pixel-btn inline-flex items-center gap-1 rounded-lg bg-surface/95 px-3 py-2 text-xs font-semibold text-ink"
         >
           <Linkedin class="h-3.5 w-3.5" aria-hidden="true" />
           <span>LinkedIn</span>
           <ArrowUpRight class="h-3 w-3" aria-hidden="true" />
         </a>
       </div>
-    </div>
 
-    <!-- Bottom floating cue leaving the living farm landscape unobstructed -->
-    <div class="hero-fade-up flex items-end justify-end pt-12" style="animation-delay: 240ms">
       <p
-        class="pixel-panel inline-flex items-center gap-2 px-3 py-1.5 font-pixel text-[9px] text-ink sm:text-[10px]"
+        class="hero-fade-up mt-6 inline-flex items-center gap-2 rounded-md bg-surface/80 px-2.5 py-1 font-mono text-[11px] text-muted backdrop-blur-[2px]"
+        style="animation-delay: 220ms"
       >
-        <span>Role para mudar o cenário</span>
-        <span aria-hidden="true" class="gentle-bob inline-block text-gold">↓</span>
+        <span aria-hidden="true" class="text-gold">★</span>
+        <span>dica: clique no moinho ou nas galinhas ao lado</span>
       </p>
     </div>
   </section>

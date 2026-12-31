@@ -6,7 +6,7 @@ import { PROFILE } from '@/data/portfolio'
 <template>
   <footer class="relative z-10 border-t-2 border-line-strong/70 bg-paper/85 py-8 backdrop-blur-md">
     <div
-      class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 pl-4 pr-14 text-xs text-subtle sm:flex-row sm:pl-8 sm:pr-16 xl:px-8"
+      class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 pl-4 pr-14 text-xs text-subtle sm:flex-row sm:pl-8 sm:pr-16 xl:px-12"
     >
       <p class="font-mono">© 2026 {{ PROFILE.name }} · João Pessoa – PB</p>
 

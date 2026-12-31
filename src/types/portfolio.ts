@@ -72,3 +72,15 @@ export interface SkillGroup {
   description: string
   items: string[]
 }
+
+export type StationAlign = 'left' | 'right' | 'center'
+
+export interface WorldStation {
+  id: 'inicio' | 'sobre' | 'projetos' | 'experiencia' | 'habilidades' | 'contato'
+  wp: string
+  shortLabel: string
+  biomeLabel: string
+  align: StationAlign
+  catSay: string
+  dotColor: string
+}

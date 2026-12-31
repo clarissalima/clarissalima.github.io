@@ -434,6 +434,7 @@ export function drawStardewWindmill(
   pal: BiomePalette,
   time: number,
   reducedMotion: boolean,
+  angleOverride?: number,
 ): void {
   const cx = Math.round(x)
   const gy = Math.round(groundY)
@@ -473,7 +474,7 @@ export function drawStardewWindmill(
 
   // Rotating wooden sails with canvas cloth
   const hubY = gy - 48
-  const angle = reducedMotion ? 0.55 : time * 0.55
+  const angle = reducedMotion ? 0.55 : (angleOverride ?? time * 0.55)
   for (let b = 0; b < 4; b++) {
     const a = angle + b * (Math.PI / 2)
     for (let step = 2; step <= 28; step += 2) {
@@ -675,15 +676,17 @@ export function drawCampfireScene(
   groundY: number,
   time: number,
   reducedMotion: boolean,
+  boost = 0,
 ): void {
   const cx = Math.round(x)
   const gy = Math.round(groundY) + 5
   const flick = reducedMotion ? 0 : Math.floor(time * 7) % 3
+  const extra = Math.round(boost * 5)
 
   // Wide warm campfire light pool on ground
-  fillPixelOval(ctx, cx, gy + 2, 48 + flick * 2, 12, 'rgba(244,158,62,0.14)')
-  fillPixelOval(ctx, cx, gy + 2, 30 + flick, 8, 'rgba(247,190,82,0.24)')
-  fillPixelOval(ctx, cx, gy + 2, 16, 5, 'rgba(255,226,130,0.32)')
+  fillPixelOval(ctx, cx, gy + 2, 48 + flick * 2 + extra * 3, 12 + extra, 'rgba(244,158,62,0.16)')
+  fillPixelOval(ctx, cx, gy + 2, 30 + flick + extra * 2, 8 + extra, 'rgba(247,190,82,0.26)')
+  fillPixelOval(ctx, cx, gy + 2, 16 + extra, 5, 'rgba(255,226,130,0.36)')
 
   // Stone ring
   const stones = [-11, -6, -1, 4, 9]
@@ -701,16 +704,16 @@ export function drawCampfireScene(
   ctx.fillRect(cx - 7, gy - 3, 15, 2)
 
   // Multi-layer pixel flames
-  const fh = reducedMotion ? 1 : flick
+  const fh = (reducedMotion ? 1 : flick) + extra
   ctx.fillStyle = '#CC4E2B'
   ctx.fillRect(cx - 6, gy - 11 - fh, 13, 9 + fh)
-  ctx.fillRect(cx - 4, gy - 16 - fh, 9, 6)
+  ctx.fillRect(cx - 4, gy - 16 - fh, 9, 6 + Math.floor(extra * 0.5))
   ctx.fillRect(cx - 2, gy - 19 - fh, 4, 4)
   ctx.fillStyle = '#F29B38'
   ctx.fillRect(cx - 4, gy - 9 - fh, 9, 7 + fh)
   ctx.fillRect(cx - 2, gy - 14 - fh, 5, 5)
   ctx.fillStyle = '#FFF0B3'
-  ctx.fillRect(cx - 2, gy - 6, 5, 4)
+  ctx.fillRect(cx - 2, gy - 6 - Math.floor(extra * 0.4), 5, 4 + Math.floor(extra * 0.4))
 
   // Rising golden ember sparks
   if (!reducedMotion) {
@@ -786,4 +789,186 @@ export function drawForegroundTufts(
       ctx.fillRect(bx + 55, h - 5, 2, 2)
     }
   }
+}
+
+/** Adorable Stardew pixel chicken (14x14 silhouette) pecking & walking in whole pixels */
+export function drawStardewChicken(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  groundY: number,
+  pal: BiomePalette,
+  time: number,
+  phase: number,
+  variant: 'white' | 'brown',
+  reducedMotion: boolean,
+): void {
+  const walk = reducedMotion ? 0 : Math.round(Math.sin(time * 0.75 + phase) * 8)
+  const hop = reducedMotion ? 0 : Math.abs(Math.sin(time * 4.5 + phase)) > 0.85 ? -2 : 0
+  const pecking = !reducedMotion && Math.sin(time * 1.6 + phase * 2) > 0.72
+  const cx = Math.round(x + walk)
+  const cy = Math.round(groundY + 1 + hop)
+
+  // Contact shadow
+  fillPixelOval(ctx, cx + 4, groundY + 4, 6, 2, rgbaCss(pal.treeOut, 0.25))
+
+  const out = pal.isNight > 0.5 ? '#262433' : '#574338'
+  const body =
+    variant === 'white'
+      ? pal.isNight > 0.5
+        ? '#D8D4CC'
+        : '#FFF9EC'
+      : pal.isNight > 0.5
+        ? '#8C6248'
+        : '#C98A55'
+  const shd =
+    variant === 'white'
+      ? pal.isNight > 0.5
+        ? '#9E9BA8'
+        : '#DFD2BC'
+      : pal.isNight > 0.5
+        ? '#634336'
+        : '#9E623B'
+
+  // Legs
+  ctx.fillStyle = '#D6892E'
+  ctx.fillRect(cx + 2, cy + 1, 1, 3)
+  ctx.fillRect(cx + 6, cy + 1, 1, 3)
+
+  // Rounded body + colored outline
+  ctx.fillStyle = out
+  ctx.fillRect(cx - 1, cy - 6, 11, 8)
+  ctx.fillStyle = body
+  ctx.fillRect(cx, cy - 5, 9, 6)
+  ctx.fillStyle = shd
+  ctx.fillRect(cx + 1, cy - 1, 7, 2)
+  // Tail feathers
+  ctx.fillStyle = body
+  ctx.fillRect(cx - 2, cy - 7, 3, 3)
+  // Wing cluster
+  ctx.fillStyle = shd
+  ctx.fillRect(cx + 2, cy - 4, 4, 2)
+
+  // Head (dips down when pecking!)
+  const hx = cx + 7
+  const hy = pecking ? cy - 3 : cy - 8
+  ctx.fillStyle = out
+  ctx.fillRect(hx - 1, hy - 1, 5, 5)
+  ctx.fillStyle = body
+  ctx.fillRect(hx, hy, 3, 3)
+  // Red comb & beak
+  ctx.fillStyle = '#D64C42'
+  ctx.fillRect(hx + 1, hy - 2, 2, 2)
+  ctx.fillStyle = '#E8A53A'
+  ctx.fillRect(hx + 3, hy + 1, 2, 2)
+  // Tiny eye
+  ctx.fillStyle = '#241B22'
+  ctx.fillRect(hx + 2, hy + 1, 1, 1)
+}
+
+/** Subtle slanted atmospheric god-rays (morning sun shafts / twilight moonlight beams) */
+export function drawGodRays(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  pal: BiomePalette,
+  time: number,
+  reducedMotion: boolean,
+): void {
+  const sway = reducedMotion ? 0 : Math.sin(time * 0.45) * 4
+  const isDay = pal.isNight < 0.45
+  const color = isDay ? 'rgba(255,248,214,0.055)' : 'rgba(176,196,245,0.045)'
+  ctx.fillStyle = color
+
+  const rays = [
+    { x: w * 0.62 + sway, width: 22 },
+    { x: w * 0.76 - sway * 0.6, width: 14 },
+    { x: w * 0.44 + sway * 0.5, width: 18 },
+  ]
+
+  for (const ray of rays) {
+    for (let y = 0; y < h - 38; y += 4) {
+      const rx = Math.round(ray.x - y * 0.28)
+      ctx.fillRect(rx, y, ray.width, 4)
+    }
+  }
+}
+
+/** Glowing Stardrop pixel constellation in the open sky for the Skills station */
+export function drawStardropConstellation(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  time: number,
+  alpha: number,
+  reducedMotion: boolean,
+): void {
+  if (alpha <= 0.05) return
+  const pts: [number, number][] = [
+    [0, -24],
+    [7, -8],
+    [22, -6],
+    [10, 4],
+    [14, 20],
+    [0, 11],
+    [-14, 20],
+    [-10, 4],
+    [-22, -6],
+    [-7, -8],
+  ]
+
+  // Faint constellation lines (stepped pixel segments)
+  ctx.fillStyle = `rgba(170,196,255,${(alpha * 0.24).toFixed(2)})`
+  for (let i = 0; i < pts.length; i++) {
+    const [x0, y0] = pts[i]
+    const [x1, y1] = pts[(i + 1) % pts.length]
+    const steps = 8
+    for (let s = 1; s < steps; s++) {
+      const px = Math.round(cx + x0 + ((x1 - x0) * s) / steps)
+      const py = Math.round(cy + y0 + ((y1 - y0) * s) / steps)
+      ctx.fillRect(px, py, 1, 1)
+    }
+  }
+
+  // Twinkling constellation stars
+  for (let i = 0; i < pts.length; i++) {
+    const [ox, oy] = pts[i]
+    const twinkle = reducedMotion ? 0.9 : 0.55 + 0.45 * Math.sin(time * 2.4 + i * 0.9)
+    const sx = Math.round(cx + ox)
+    const sy = Math.round(cy + oy)
+    ctx.fillStyle = `rgba(244,197,83,${(alpha * twinkle * 0.3).toFixed(2)})`
+    ctx.fillRect(sx - 2, sy - 2, 5, 5)
+    ctx.fillStyle = `rgba(255,246,204,${(alpha * twinkle).toFixed(2)})`
+    ctx.fillRect(sx - 1, sy - 1, 3, 3)
+  }
+}
+
+/** Crisp Stardew pixel hover brackets highlighting clickable world props */
+export function drawHoverReticle(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  time: number,
+): void {
+  const pulse = Math.round(Math.sin(time * 6))
+  const rx = Math.round(x) - 3 - pulse
+  const ry = Math.round(y) - 3 - pulse
+  const rw = Math.round(w) + 6 + pulse * 2
+  const rh = Math.round(h) + 6 + pulse * 2
+  const arm = 5
+
+  ctx.fillStyle = 'rgba(244,197,83,0.92)'
+  // Top-left
+  ctx.fillRect(rx, ry, arm, 2)
+  ctx.fillRect(rx, ry, 2, arm)
+  // Top-right
+  ctx.fillRect(rx + rw - arm, ry, arm, 2)
+  ctx.fillRect(rx + rw - 2, ry, 2, arm)
+  // Bottom-left
+  ctx.fillRect(rx, ry + rh - 2, arm, 2)
+  ctx.fillRect(rx, ry + rh - arm, 2, arm)
+  // Bottom-right
+  ctx.fillRect(rx + rw - arm, ry + rh - 2, arm, 2)
+  ctx.fillRect(rx + rw - 2, ry + rh - arm, 2, arm)
 }
