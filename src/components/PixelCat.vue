@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-export type CatPose = 'hanging' | 'straining' | 'falling' | 'bookmark' | 'reading' | 'resting'
+export type CatPose = 'perched' | 'climbing-a' | 'climbing-b' | 'reading' | 'resting'
 
 const props = withDefaults(
   defineProps<{
@@ -11,20 +11,27 @@ const props = withDefaults(
   }>(),
   {
     isDark: false,
-    size: 64,
+    size: 56,
   },
 )
 
-const fur = computed(() => '#181715')
-const outline = computed(() => (props.isDark ? '#4A463F' : 'transparent'))
-const white = computed(() => '#FAF8F3')
-const pink = computed(() => '#E5A2A2')
-const nose = computed(() => '#DF8F8F')
-const eyeColor = computed(() => (props.isDark ? '#F5C76B' : '#B9841F'))
+/**
+ * Inversão intencional das cores do gatinho frajola no Modo Noite:
+ * - Dia: pelagem principal preta (#1E1A18) + manchas/peito/patinhas creme (#FAF6EC)
+ * - Noite: pelagem principal branco-creme luminoso (#F5EFE2) + manchas grafite (#26242E)
+ *   e olhos dourados brilhantes (#F8CE5E) para destaque máximo sobre o fundo estrelado.
+ */
+const mainFur = computed(() => (props.isDark ? '#F5EFE2' : '#1E1A18'))
+const patchFur = computed(() => (props.isDark ? '#26242E' : '#FAF6EC'))
+const innerEar = computed(() => (props.isDark ? '#F0A8B0' : '#E89D9D'))
+const noseColor = computed(() => (props.isDark ? '#E896A2' : '#DF8F8F'))
+const eyeColor = computed(() => (props.isDark ? '#F8CE5E' : '#C48B22'))
+const eyePupil = computed(() => (props.isDark ? '#1A1822' : '#1E1A18'))
 const eyeHighlight = computed(() => '#FFFDF7')
-const sweatColor = computed(() => (props.isDark ? '#8DC2F2' : '#4E82B5'))
-const bookCover = computed(() => (props.isDark ? '#7DA6D8' : '#2C4A6E'))
-const bookPages = computed(() => '#F2EDE1')
+const bookCover = computed(() => (props.isDark ? '#7BC279' : '#4E7A45'))
+const bookSpine = computed(() => (props.isDark ? '#4F8F4D' : '#35572F'))
+const bookPages = computed(() => '#FAF4E6')
+const whisker = computed(() => (props.isDark ? '#C9C2B2' : '#9E8D78'))
 </script>
 
 <template>
@@ -39,303 +46,231 @@ const bookPages = computed(() => '#F2EDE1')
     class="block select-none"
     :style="{ imageRendering: 'pixelated' }"
   >
-    <!-- POSE 1: HANGING (Holding onto the top edge calmly) -->
-    <g v-if="pose === 'hanging'">
-      <!-- Dark-mode subtle silhouette outline -->
-      <g v-if="isDark" :fill="outline">
-        <rect x="6" y="2" width="3" height="2" />
-        <rect x="15" y="2" width="3" height="2" />
-        <rect x="5" y="3" width="14" height="10" />
-        <rect x="6" y="13" width="12" height="7" />
-        <rect x="8" y="20" width="8" height="2" />
-      </g>
-
+    <!-- POSE 1: PERCHED (Agarrado no topo da cordinha / gancho de madeira) -->
+    <g v-if="pose === 'perched'">
       <!-- Ears -->
-      <rect x="7" y="3" width="2" height="2" :fill="fur" />
-      <rect x="6" y="4" width="1" height="2" :fill="fur" />
-      <rect x="15" y="3" width="2" height="2" :fill="fur" />
-      <rect x="17" y="4" width="1" height="2" :fill="fur" />
-      <rect x="7" y="4" width="1" height="2" :fill="pink" />
-      <rect x="16" y="4" width="1" height="2" :fill="pink" />
+      <rect x="6" y="3" width="3" height="3" :fill="mainFur" />
+      <rect x="15" y="3" width="3" height="3" :fill="mainFur" />
+      <rect x="7" y="4" width="1" height="2" :fill="innerEar" />
+      <rect x="16" y="4" width="1" height="2" :fill="innerEar" />
 
       <!-- Head -->
-      <rect x="6" y="5" width="12" height="7" :fill="fur" />
-      <rect x="7" y="4" width="10" height="1" :fill="fur" />
-      <!-- White tuxedo blaze & muzzle -->
-      <rect x="11" y="7" width="2" height="2" :fill="white" />
-      <rect x="9" y="9" width="6" height="3" :fill="white" />
-      <rect x="10" y="8" width="4" height="1" :fill="white" />
+      <rect x="6" y="5" width="12" height="7" :fill="mainFur" />
+      <!-- Tuxedo blaze & muzzle (inverted automatically in dark mode!) -->
+      <rect x="11" y="7" width="2" height="2" :fill="patchFur" />
+      <rect x="9" y="9" width="6" height="3" :fill="patchFur" />
+      <rect x="10" y="8" width="4" height="1" :fill="patchFur" />
 
-      <!-- Eyes (blinking) -->
+      <!-- Whiskers -->
+      <rect x="4" y="9" width="2" height="1" :fill="whisker" />
+      <rect x="18" y="9" width="2" height="1" :fill="whisker" />
+
+      <!-- Blinking eyes -->
       <g class="cat-eye">
         <rect x="8" y="7" width="2" height="2" :fill="eyeColor" />
         <rect x="14" y="7" width="2" height="2" :fill="eyeColor" />
+        <rect x="9" y="8" width="1" height="1" :fill="eyePupil" />
+        <rect x="14" y="8" width="1" height="1" :fill="eyePupil" />
         <rect x="8" y="7" width="1" height="1" :fill="eyeHighlight" />
         <rect x="14" y="7" width="1" height="1" :fill="eyeHighlight" />
       </g>
 
-      <!-- Nose & tiny mouth -->
-      <rect x="11" y="9" width="2" height="1" :fill="nose" />
-      <rect x="11" y="10" width="1" height="1" :fill="fur" />
-      <rect x="12" y="10" width="1" height="1" :fill="fur" />
-
-      <!-- White whiskers on sides -->
-      <rect x="4" y="9" width="2" height="1" :fill="isDark ? '#8E8980' : '#A7A197'" />
-      <rect x="18" y="9" width="2" height="1" :fill="isDark ? '#8E8980' : '#A7A197'" />
-
-      <!-- Body hanging below -->
-      <rect x="7" y="12" width="10" height="7" :fill="fur" />
-      <!-- White tuxedo chest bib -->
-      <rect x="10" y="12" width="4" height="4" :fill="white" />
-      <rect x="11" y="16" width="2" height="1" :fill="white" />
-
-      <!-- Little back feet dangling -->
-      <rect x="8" y="19" width="2" height="2" :fill="fur" />
-      <rect x="8" y="20" width="2" height="1" :fill="white" />
-      <rect x="14" y="19" width="2" height="2" :fill="fur" />
-      <rect x="14" y="20" width="2" height="1" :fill="white" />
-
-      <!-- Wagging tail with white tip -->
-      <g class="cat-tail">
-        <rect x="17" y="15" width="2" height="1" :fill="fur" />
-        <rect x="18" y="14" width="2" height="2" :fill="fur" />
-        <rect x="19" y="12" width="2" height="2" :fill="fur" />
-        <rect x="20" y="11" width="1" height="2" :fill="white" />
-      </g>
-
-      <!-- White paws gripping the top bar (drawn last to overlap edge) -->
-      <rect x="5" y="1" width="3" height="2" :fill="white" />
-      <rect x="5" y="2" width="1" height="1" :fill="isDark ? '#66625A' : '#D9D4C9'" />
-      <rect x="16" y="1" width="3" height="2" :fill="white" />
-      <rect x="18" y="2" width="1" height="1" :fill="isDark ? '#66625A' : '#D9D4C9'" />
-    </g>
-
-    <!-- POSE 2: STRAINING (Holding tight as user pulls page down!) -->
-    <g v-else-if="pose === 'straining'">
-      <g v-if="isDark" :fill="outline">
-        <rect x="6" y="3" width="12" height="18" />
-        <rect x="5" y="5" width="14" height="8" />
-      </g>
-
-      <!-- Stretching arms gripping the edge -->
-      <rect x="6" y="1" width="2" height="5" :fill="fur" />
-      <rect x="6" y="0" width="3" height="2" :fill="white" />
-      <rect x="16" y="1" width="2" height="5" :fill="fur" />
-      <rect x="15" y="0" width="3" height="2" :fill="white" />
-
-      <!-- Ears slightly flattened -->
-      <rect x="6" y="5" width="2" height="2" :fill="fur" />
-      <rect x="16" y="5" width="2" height="2" :fill="fur" />
-      <rect x="7" y="5" width="1" height="1" :fill="pink" />
-      <rect x="16" y="5" width="1" height="1" :fill="pink" />
-
-      <!-- Head -->
-      <rect x="6" y="6" width="12" height="7" :fill="fur" />
-      <!-- White blaze & wide surprised muzzle -->
-      <rect x="11" y="7" width="2" height="2" :fill="white" />
-      <rect x="9" y="10" width="6" height="3" :fill="white" />
-
-      <!-- Wide surprised eyes (o_o) -->
-      <rect x="8" y="7" width="2" height="3" :fill="eyeColor" />
-      <rect x="14" y="7" width="2" height="3" :fill="eyeColor" />
-      <rect x="8" y="7" width="1" height="1" :fill="eyeHighlight" />
-      <rect x="14" y="7" width="1" height="1" :fill="eyeHighlight" />
-
-      <!-- Tiny open surprised mouth -->
-      <rect x="11" y="10" width="2" height="1" :fill="nose" />
-      <rect x="11" y="11" width="2" height="1" :fill="fur" />
-
-      <!-- Little pixel sweat drop -->
-      <g class="cat-sweat">
-        <rect x="19" y="6" width="1" height="1" :fill="sweatColor" />
-        <rect x="18" y="7" width="2" height="2" :fill="sweatColor" />
-      </g>
-
-      <!-- Stretched body -->
-      <rect x="8" y="13" width="8" height="8" :fill="fur" />
-      <rect x="10" y="13" width="4" height="5" :fill="white" />
-
-      <!-- Dangling kicking feet -->
-      <rect x="8" y="21" width="2" height="2" :fill="fur" />
-      <rect x="8" y="22" width="2" height="1" :fill="white" />
-      <rect x="14" y="21" width="2" height="2" :fill="fur" />
-      <rect x="14" y="22" width="2" height="1" :fill="white" />
-
-      <!-- Straight tense tail -->
-      <rect x="16" y="17" width="3" height="1" :fill="fur" />
-      <rect x="19" y="16" width="2" height="2" :fill="white" />
-    </g>
-
-    <!-- POSE 3: FALLING (Just let go!) -->
-    <g v-else-if="pose === 'falling'">
-      <g v-if="isDark" :fill="outline">
-        <rect x="5" y="4" width="14" height="14" />
-      </g>
-
-      <!-- Flailing paws up -->
-      <rect x="4" y="4" width="2" height="4" :fill="fur" />
-      <rect x="4" y="3" width="2" height="2" :fill="white" />
-      <rect x="18" y="4" width="2" height="4" :fill="fur" />
-      <rect x="18" y="3" width="2" height="2" :fill="white" />
-
-      <!-- Ears -->
-      <rect x="7" y="5" width="2" height="2" :fill="fur" />
-      <rect x="15" y="5" width="2" height="2" :fill="fur" />
-      <rect x="7" y="6" width="1" height="1" :fill="pink" />
-      <rect x="16" y="6" width="1" height="1" :fill="pink" />
-
-      <!-- Head & body -->
-      <rect x="6" y="7" width="12" height="10" :fill="fur" />
-      <rect x="10" y="10" width="4" height="6" :fill="white" />
-      <rect x="9" y="11" width="6" height="2" :fill="white" />
-
-      <!-- Wide eyes -->
-      <rect x="8" y="8" width="2" height="2" :fill="eyeColor" />
-      <rect x="14" y="8" width="2" height="2" :fill="eyeColor" />
-      <rect x="8" y="8" width="1" height="1" :fill="eyeHighlight" />
-      <rect x="14" y="8" width="1" height="1" :fill="eyeHighlight" />
-      <rect x="11" y="11" width="2" height="1" :fill="nose" />
-
-      <!-- Paws out bottom -->
-      <rect x="7" y="17" width="2" height="3" :fill="fur" />
-      <rect x="6" y="19" width="3" height="1" :fill="white" />
-      <rect x="15" y="17" width="2" height="3" :fill="fur" />
-      <rect x="15" y="19" width="3" height="1" :fill="white" />
-
-      <!-- Tail up behind -->
-      <rect x="18" y="11" width="2" height="1" :fill="fur" />
-      <rect x="19" y="9" width="2" height="2" :fill="fur" />
-      <rect x="20" y="7" width="1" height="2" :fill="white" />
-    </g>
-
-    <!-- POSE 4: BOOKMARK (Sitting attentively on the reading rail) -->
-    <g v-else-if="pose === 'bookmark'">
-      <g v-if="isDark" :fill="outline">
-        <rect x="6" y="2" width="12" height="19" />
-      </g>
-
-      <!-- Ears -->
-      <rect x="7" y="3" width="2" height="2" :fill="fur" />
-      <rect x="15" y="3" width="2" height="2" :fill="fur" />
-      <rect x="7" y="4" width="1" height="1" :fill="pink" />
-      <rect x="16" y="4" width="1" height="1" :fill="pink" />
-
-      <!-- Head -->
-      <rect x="6" y="5" width="12" height="7" :fill="fur" />
-      <rect x="11" y="7" width="2" height="2" :fill="white" />
-      <rect x="9" y="9" width="6" height="3" :fill="white" />
-
-      <!-- Eyes (looking slightly left toward content) -->
-      <g class="cat-eye">
-        <rect x="8" y="7" width="2" height="2" :fill="eyeColor" />
-        <rect x="14" y="7" width="2" height="2" :fill="eyeColor" />
-        <rect x="8" y="7" width="1" height="1" :fill="eyeHighlight" />
-        <rect x="14" y="7" width="1" height="1" :fill="eyeHighlight" />
-      </g>
-
-      <rect x="11" y="9" width="2" height="1" :fill="nose" />
-
-      <!-- Sitting tuxedo body -->
-      <rect x="7" y="12" width="10" height="8" :fill="fur" />
-      <rect x="10" y="12" width="4" height="6" :fill="white" />
-
-      <!-- Neat white paws in front -->
-      <rect x="8" y="19" width="3" height="2" :fill="white" />
-      <rect x="13" y="19" width="3" height="2" :fill="white" />
-
-      <!-- Curled tail -->
-      <g class="cat-tail">
-        <rect x="17" y="18" width="3" height="2" :fill="fur" />
-        <rect x="19" y="16" width="2" height="2" :fill="fur" />
-        <rect x="20" y="15" width="1" height="2" :fill="white" />
-      </g>
-    </g>
-
-    <!-- POSE 5: READING (Holding a tiny open pixel book!) -->
-    <g v-else-if="pose === 'reading'">
-      <g v-if="isDark" :fill="outline">
-        <rect x="6" y="2" width="12" height="18" />
-      </g>
-
-      <!-- Ears -->
-      <rect x="7" y="3" width="2" height="2" :fill="fur" />
-      <rect x="15" y="3" width="2" height="2" :fill="fur" />
-      <rect x="7" y="4" width="1" height="1" :fill="pink" />
-      <rect x="16" y="4" width="1" height="1" :fill="pink" />
-
-      <!-- Head -->
-      <rect x="6" y="5" width="12" height="7" :fill="fur" />
-      <rect x="11" y="7" width="2" height="2" :fill="white" />
-      <rect x="9" y="9" width="6" height="3" :fill="white" />
-
-      <!-- Focused eyes looking down at book -->
-      <rect x="8" y="8" width="2" height="1" :fill="eyeColor" />
-      <rect x="14" y="8" width="2" height="1" :fill="eyeColor" />
-      <rect x="11" y="9" width="2" height="1" :fill="nose" />
+      <rect x="11" y="9" width="2" height="1" :fill="noseColor" />
 
       <!-- Body -->
-      <rect x="7" y="12" width="10" height="8" :fill="fur" />
-      <rect x="10" y="12" width="4" height="3" :fill="white" />
+      <rect x="7" y="12" width="10" height="7" :fill="mainFur" />
+      <rect x="10" y="12" width="4" height="4" :fill="patchFur" />
+      <rect x="11" y="16" width="2" height="1" :fill="patchFur" />
 
-      <!-- Open tiny book in front -->
+      <!-- Back feet -->
+      <rect x="8" y="19" width="2" height="2" :fill="mainFur" />
+      <rect x="8" y="20" width="2" height="1" :fill="patchFur" />
+      <rect x="14" y="19" width="2" height="2" :fill="mainFur" />
+      <rect x="14" y="20" width="2" height="1" :fill="patchFur" />
+
+      <!-- Wagging tail -->
+      <g class="cat-tail">
+        <rect x="17" y="15" width="2" height="1" :fill="mainFur" />
+        <rect x="18" y="14" width="2" height="2" :fill="mainFur" />
+        <rect x="19" y="12" width="2" height="2" :fill="mainFur" />
+        <rect x="20" y="11" width="1" height="2" :fill="patchFur" />
+      </g>
+
+      <!-- Paws hugging the knot at the top -->
+      <rect x="6" y="1" width="3" height="2" :fill="patchFur" />
+      <rect x="15" y="1" width="3" height="2" :fill="patchFur" />
+      <rect x="9" y="1" width="1" height="2" :fill="mainFur" />
+      <rect x="14" y="1" width="1" height="2" :fill="mainFur" />
+    </g>
+
+    <!-- POSE 2: CLIMBING FRAME A (Descendo a cordinha - braço esquerdo mais alto) -->
+    <g v-else-if="pose === 'climbing-a'">
+      <!-- Upper left arm gripping rope -->
+      <rect x="9" y="1" width="3" height="3" :fill="mainFur" />
+      <rect x="10" y="0" width="3" height="2" :fill="patchFur" />
+      <!-- Lower right arm gripping rope -->
+      <rect x="12" y="4" width="3" height="2" :fill="mainFur" />
+      <rect x="11" y="4" width="2" height="2" :fill="patchFur" />
+
+      <!-- Ears -->
+      <rect x="6" y="5" width="2" height="2" :fill="mainFur" />
+      <rect x="15" y="5" width="2" height="2" :fill="mainFur" />
+      <rect x="7" y="5" width="1" height="1" :fill="innerEar" />
+      <rect x="15" y="5" width="1" height="1" :fill="innerEar" />
+
+      <!-- Head -->
+      <rect x="6" y="6" width="12" height="7" :fill="mainFur" />
+      <rect x="11" y="8" width="2" height="1" :fill="patchFur" />
+      <rect x="9" y="9" width="6" height="3" :fill="patchFur" />
+
+      <!-- Eyes (looking curiously to the left/content) -->
+      <g class="cat-eye">
+        <rect x="8" y="8" width="2" height="2" :fill="eyeColor" />
+        <rect x="13" y="8" width="2" height="2" :fill="eyeColor" />
+        <rect x="8" y="8" width="1" height="1" :fill="eyeHighlight" />
+        <rect x="13" y="8" width="1" height="1" :fill="eyeHighlight" />
+      </g>
+      <rect x="10" y="10" width="2" height="1" :fill="noseColor" />
+
+      <!-- Body -->
+      <rect x="7" y="13" width="9" height="6" :fill="mainFur" />
+      <rect x="10" y="13" width="4" height="4" :fill="patchFur" />
+
+      <!-- Legs gripping rope (alternating step A) -->
+      <rect x="8" y="19" width="2" height="2" :fill="mainFur" />
+      <rect x="8" y="20" width="3" height="2" :fill="patchFur" />
+      <rect x="13" y="18" width="3" height="2" :fill="mainFur" />
+      <rect x="12" y="19" width="3" height="2" :fill="patchFur" />
+
+      <!-- Tail swishing out -->
+      <g class="cat-tail">
+        <rect x="16" y="16" width="2" height="1" :fill="mainFur" />
+        <rect x="18" y="15" width="2" height="2" :fill="mainFur" />
+        <rect x="19" y="13" width="2" height="2" :fill="patchFur" />
+      </g>
+    </g>
+
+    <!-- POSE 3: CLIMBING FRAME B (Descendo a cordinha - braço direito mais alto) -->
+    <g v-else-if="pose === 'climbing-b'">
+      <!-- Upper right arm gripping rope -->
+      <rect x="12" y="1" width="3" height="3" :fill="mainFur" />
+      <rect x="11" y="0" width="3" height="2" :fill="patchFur" />
+      <!-- Lower left arm gripping rope -->
+      <rect x="9" y="4" width="3" height="2" :fill="mainFur" />
+      <rect x="10" y="4" width="2" height="2" :fill="patchFur" />
+
+      <!-- Ears -->
+      <rect x="7" y="5" width="2" height="2" :fill="mainFur" />
+      <rect x="16" y="5" width="2" height="2" :fill="mainFur" />
+      <rect x="8" y="5" width="1" height="1" :fill="innerEar" />
+      <rect x="16" y="5" width="1" height="1" :fill="innerEar" />
+
+      <!-- Head (tiny 1px bounce for tactile climb) -->
+      <rect x="6" y="6" width="12" height="7" :fill="mainFur" />
+      <rect x="11" y="8" width="2" height="1" :fill="patchFur" />
+      <rect x="9" y="9" width="6" height="3" :fill="patchFur" />
+
+      <!-- Eyes -->
+      <g class="cat-eye">
+        <rect x="8" y="8" width="2" height="2" :fill="eyeColor" />
+        <rect x="13" y="8" width="2" height="2" :fill="eyeColor" />
+        <rect x="8" y="8" width="1" height="1" :fill="eyeHighlight" />
+        <rect x="13" y="8" width="1" height="1" :fill="eyeHighlight" />
+      </g>
+      <rect x="11" y="10" width="2" height="1" :fill="noseColor" />
+
+      <!-- Body -->
+      <rect x="8" y="13" width="9" height="6" :fill="mainFur" />
+      <rect x="10" y="13" width="4" height="4" :fill="patchFur" />
+
+      <!-- Legs gripping rope (alternating step B) -->
+      <rect x="8" y="18" width="3" height="2" :fill="mainFur" />
+      <rect x="9" y="19" width="3" height="2" :fill="patchFur" />
+      <rect x="14" y="19" width="2" height="2" :fill="mainFur" />
+      <rect x="13" y="20" width="3" height="2" :fill="patchFur" />
+
+      <!-- Tail swishing slightly lower -->
+      <g class="cat-tail">
+        <rect x="17" y="17" width="2" height="1" :fill="mainFur" />
+        <rect x="19" y="16" width="2" height="2" :fill="mainFur" />
+        <rect x="20" y="15" width="1" height="2" :fill="patchFur" />
+      </g>
+    </g>
+
+    <!-- POSE 4: READING (Segurando um livrinho aberto na seção Experiência) -->
+    <g v-else-if="pose === 'reading'">
+      <!-- Ears -->
+      <rect x="7" y="3" width="2" height="2" :fill="mainFur" />
+      <rect x="15" y="3" width="2" height="2" :fill="mainFur" />
+      <rect x="7" y="4" width="1" height="1" :fill="innerEar" />
+      <rect x="16" y="4" width="1" height="1" :fill="innerEar" />
+
+      <!-- Head -->
+      <rect x="6" y="5" width="12" height="7" :fill="mainFur" />
+      <rect x="11" y="7" width="2" height="2" :fill="patchFur" />
+      <rect x="9" y="9" width="6" height="3" :fill="patchFur" />
+
+      <!-- Focused reading eyes -->
+      <rect x="8" y="8" width="2" height="1" :fill="eyeColor" />
+      <rect x="14" y="8" width="2" height="1" :fill="eyeColor" />
+      <rect x="11" y="9" width="2" height="1" :fill="noseColor" />
+
+      <!-- Body -->
+      <rect x="7" y="12" width="10" height="8" :fill="mainFur" />
+      <rect x="10" y="12" width="4" height="3" :fill="patchFur" />
+
+      <!-- Tiny open Stardew green book -->
       <rect x="5" y="14" width="14" height="6" :fill="bookCover" />
       <rect x="6" y="15" width="5" height="4" :fill="bookPages" />
       <rect x="13" y="15" width="5" height="4" :fill="bookPages" />
-      <rect x="11" y="15" width="2" height="4" :fill="bookCover" />
-      <!-- Tiny pixel text lines on pages -->
-      <rect x="7" y="16" width="3" height="1" :fill="isDark ? '#8C857A' : '#B9B1A2'" />
-      <rect x="7" y="18" width="3" height="1" :fill="isDark ? '#8C857A' : '#B9B1A2'" />
-      <rect x="14" y="16" width="3" height="1" :fill="isDark ? '#8C857A' : '#B9B1A2'" />
-      <rect x="14" y="18" width="2" height="1" :fill="isDark ? '#8C857A' : '#B9B1A2'" />
+      <rect x="11" y="15" width="2" height="4" :fill="bookSpine" />
+      <rect x="7" y="16" width="3" height="1" :fill="whisker" />
+      <rect x="7" y="18" width="3" height="1" :fill="whisker" />
+      <rect x="14" y="16" width="3" height="1" :fill="whisker" />
+      <rect x="14" y="18" width="2" height="1" :fill="whisker" />
 
-      <!-- White paws holding book -->
-      <rect x="4" y="16" width="2" height="2" :fill="white" />
-      <rect x="18" y="16" width="2" height="2" :fill="white" />
+      <!-- Paws holding book -->
+      <rect x="4" y="16" width="2" height="2" :fill="patchFur" />
+      <rect x="18" y="16" width="2" height="2" :fill="patchFur" />
 
-      <!-- Tail gently wagging -->
+      <!-- Tail -->
       <g class="cat-tail">
-        <rect x="17" y="19" width="3" height="1" :fill="fur" />
-        <rect x="20" y="18" width="2" height="1" :fill="white" />
+        <rect x="17" y="19" width="3" height="1" :fill="mainFur" />
+        <rect x="20" y="18" width="2" height="1" :fill="patchFur" />
       </g>
     </g>
 
-    <!-- POSE 6: RESTING (Loafing calmly on top of the Contact card) -->
+    <!-- POSE 5: RESTING (Relaxado no fim da cordinha / 90%+) -->
     <g v-else>
-      <g v-if="isDark" :fill="outline">
-        <rect x="3" y="11" width="18" height="10" />
-        <rect x="5" y="7" width="10" height="6" />
-      </g>
-
       <!-- Ears -->
-      <rect x="6" y="7" width="2" height="2" :fill="fur" />
-      <rect x="12" y="7" width="2" height="2" :fill="fur" />
-      <rect x="6" y="8" width="1" height="1" :fill="pink" />
-      <rect x="13" y="8" width="1" height="1" :fill="pink" />
+      <rect x="6" y="7" width="2" height="2" :fill="mainFur" />
+      <rect x="12" y="7" width="2" height="2" :fill="mainFur" />
+      <rect x="6" y="8" width="1" height="1" :fill="innerEar" />
+      <rect x="13" y="8" width="1" height="1" :fill="innerEar" />
 
       <!-- Head -->
-      <rect x="5" y="9" width="10" height="6" :fill="fur" />
-      <rect x="9" y="11" width="2" height="1" :fill="white" />
-      <rect x="7" y="12" width="6" height="3" :fill="white" />
+      <rect x="5" y="9" width="10" height="6" :fill="mainFur" />
+      <rect x="9" y="11" width="2" height="1" :fill="patchFur" />
+      <rect x="7" y="12" width="6" height="3" :fill="patchFur" />
 
-      <!-- Happy squinting/blinking eyes -->
+      <!-- Happy blinking eyes -->
       <g class="cat-eye">
         <rect x="7" y="11" width="2" height="1" :fill="eyeColor" />
         <rect x="11" y="11" width="2" height="1" :fill="eyeColor" />
       </g>
-      <rect x="9" y="12" width="2" height="1" :fill="nose" />
+      <rect x="9" y="12" width="2" height="1" :fill="noseColor" />
 
       <!-- Cozy loaf body -->
-      <rect x="4" y="14" width="16" height="6" :fill="fur" />
-      <rect x="14" y="13" width="5" height="2" :fill="fur" />
-      <!-- White chest tuck & paws -->
-      <rect x="6" y="15" width="4" height="5" :fill="white" />
-      <rect x="5" y="19" width="3" height="2" :fill="white" />
-      <rect x="10" y="19" width="3" height="2" :fill="white" />
+      <rect x="4" y="14" width="16" height="6" :fill="mainFur" />
+      <rect x="14" y="13" width="5" height="2" :fill="mainFur" />
+      <rect x="6" y="15" width="4" height="5" :fill="patchFur" />
+      <rect x="5" y="19" width="3" height="2" :fill="patchFur" />
+      <rect x="10" y="19" width="3" height="2" :fill="patchFur" />
 
-      <!-- Tail wrapped to the right with white tip -->
+      <!-- Tail curled up -->
       <g class="cat-tail">
-        <rect x="20" y="17" width="2" height="3" :fill="fur" />
-        <rect x="20" y="16" width="2" height="1" :fill="white" />
+        <rect x="20" y="17" width="2" height="3" :fill="mainFur" />
+        <rect x="20" y="16" width="2" height="1" :fill="patchFur" />
       </g>
     </g>
   </svg>

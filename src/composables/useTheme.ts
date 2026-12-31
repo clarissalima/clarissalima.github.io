@@ -13,7 +13,7 @@ function applyTheme(mode: ThemeMode): void {
 
   const metaThemeColor = document.querySelector('meta[name="theme-color"]')
   if (metaThemeColor) {
-    metaThemeColor.setAttribute('content', mode === 'dark' ? '#121211' : '#F7F6F2')
+    metaThemeColor.setAttribute('content', mode === 'dark' ? '#171923' : '#F5EEDB')
   }
 }
 

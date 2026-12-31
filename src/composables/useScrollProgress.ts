@@ -1,9 +1,10 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
-export type SectionId = 'inicio' | 'projetos' | 'experiencia' | 'habilidades' | 'contato'
+export type SectionId = 'inicio' | 'sobre' | 'projetos' | 'experiencia' | 'habilidades' | 'contato'
 
 const SECTION_ORDER: SectionId[] = [
   'inicio',
+  'sobre',
   'projetos',
   'experiencia',
   'habilidades',

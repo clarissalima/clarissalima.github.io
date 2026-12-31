@@ -112,44 +112,43 @@ onBeforeUnmount(() => {
       >
         <Transition
           appear
-          enter-active-class="transition duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          enter-from-class="opacity-0 translate-y-3 scale-[0.97]"
+          enter-active-class="transition duration-180 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          enter-from-class="opacity-0 translate-y-2 scale-[0.98]"
           enter-to-class="opacity-100 translate-y-0 scale-100"
-          leave-active-class="transition duration-150 ease-in"
+          leave-active-class="transition duration-130 ease-in"
           leave-from-class="opacity-100 scale-100"
-          leave-to-class="opacity-0 translate-y-2 scale-[0.98]"
+          leave-to-class="opacity-0 translate-y-1 scale-[0.98]"
         >
           <div
             ref="dialogRef"
-            class="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
+            class="pixel-panel flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden bg-surface"
           >
-          <div class="flex shrink-0 items-start justify-between gap-4 border-b border-line px-6 pt-6 pb-5 sm:px-9 sm:pt-8">
-            <div>
-              <p class="mb-2 flex items-center gap-2.5 font-mono text-[11px] font-medium tracking-[0.08em] text-subtle uppercase">
-                <span class="tabular-nums">{{ project.index }}</span>
-                <span aria-hidden="true" class="h-px w-4 bg-line-strong"></span>
-                <span>{{ project.eyebrow }}</span>
-              </p>
-              <h3
-                id="project-modal-title"
-                class="font-display text-2xl font-normal tracking-[-0.02em] text-ink sm:text-[2rem] sm:leading-[1.15]"
+            <div class="flex shrink-0 items-start justify-between gap-4 border-b-2 border-line bg-surface px-6 pt-6 pb-5 sm:px-9 sm:pt-8">
+              <div>
+                <p class="mb-2 flex items-center gap-2.5 font-mono text-[11px] font-medium tracking-[0.06em] text-subtle uppercase">
+                  <span class="rounded bg-surface-subtle px-1.5 py-0.5 font-pixel text-[10px] text-ink tabular-nums">#{{ project.index }}</span>
+                  <span>{{ project.eyebrow }}</span>
+                </p>
+                <h3
+                  id="project-modal-title"
+                  class="font-display text-2xl font-medium tracking-[-0.02em] text-ink sm:text-[2rem] sm:leading-[1.15]"
+                >
+                  {{ project.title }}
+                </h3>
+              </div>
+
+              <button
+                ref="closeButtonRef"
+                type="button"
+                aria-label="Fechar detalhes do case"
+                class="pixel-btn inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-surface-subtle text-ink"
+                @click="emit('close')"
               >
-                {{ project.title }}
-              </h3>
+                <X class="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
 
-            <button
-              ref="closeButtonRef"
-              type="button"
-              aria-label="Fechar detalhes do case"
-              class="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-ink hover:bg-paper hover:text-ink"
-              @click="emit('close')"
-            >
-              <X class="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-
-          <div class="overflow-y-auto px-6 py-6 sm:px-9 sm:py-7">
+          <div class="overflow-y-auto bg-surface px-6 py-6 sm:px-9 sm:py-7">
             <p class="mb-7 text-sm leading-[1.72] text-muted sm:text-[0.95rem]">
               {{ project.summary }}
             </p>

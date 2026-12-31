@@ -18,9 +18,9 @@ const { toastMessage, isToastVisible } = useClipboard()
       v-if="isToastVisible"
       role="status"
       aria-live="polite"
-      class="fixed right-5 bottom-5 z-50 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-ink px-4 py-2.5 text-xs font-medium text-paper shadow-lg"
+      class="pixel-panel fixed right-16 bottom-5 z-50 inline-flex items-center gap-2 px-4 py-2.5 font-pixel text-[10px] text-ink sm:right-20 sm:text-[11px]"
     >
-      <Check class="h-3.5 w-3.5 text-paper/80" aria-hidden="true" />
+      <Check class="h-3.5 w-3.5 text-accent" aria-hidden="true" />
       <span>{{ toastMessage }}</span>
     </div>
   </Transition>

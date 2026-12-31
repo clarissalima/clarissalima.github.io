@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#F7F6F2" />
+    <meta name="theme-color" content="#F5EEDB" />
     <script>
       (function () {
         try {
@@ -12,7 +12,7 @@
             document.documentElement.dataset.theme = 'dark';
             document.documentElement.style.colorScheme = 'dark';
             var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', '#121211');
+            if (meta) meta.setAttribute('content', '#171923');
           } else {
             document.documentElement.dataset.theme = 'light';
             document.documentElement.style.colorScheme = 'light';
@@ -35,22 +35,22 @@
       content="Aplicações web, APIs REST, observabilidade de alto volume e engenharia de qualidade. Ciência da Computação — UFPB."
     />
 
-    <!-- Minimal editorial SVG favicon -->
+    <!-- Pixel-art tuxedo cat favicon -->
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23F7F6F2'/%3E%3Crect x='2' y='2' width='60' height='60' rx='10' fill='none' stroke='%23E3DFD7' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='26' font-weight='600' fill='%23141413' letter-spacing='-1'%3ECL%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' rx='3' fill='%23F5EEDB'/%3E%3Crect x='3' y='2' width='2' height='3' fill='%232E1F14'/%3E%3Crect x='11' y='2' width='2' height='3' fill='%232E1F14'/%3E%3Crect x='4' y='3' width='1' height='2' fill='%23E89D9D'/%3E%3Crect x='11' y='3' width='1' height='2' fill='%23E89D9D'/%3E%3Crect x='3' y='5' width='10' height='7' fill='%232E1F14'/%3E%3Crect x='6' y='8' width='4' height='4' fill='%23FAF6EC'/%3E%3Crect x='7' y='6' width='2' height='2' fill='%23FAF6EC'/%3E%3Crect x='5' y='7' width='2' height='2' fill='%23D69A2D'/%3E%3Crect x='9' y='7' width='2' height='2' fill='%23D69A2D'/%3E%3Crect x='7' y='9' width='2' height='1' fill='%23E89D9D'/%3E%3C/svg%3E"
     />
 
-    <!-- Google Fonts: Newsreader (display serif), Plus Jakarta Sans (body), JetBrains Mono (metadata) -->
+    <!-- Google Fonts: Silkscreen (pixel accent), Fraunces (warm serif display), Plus Jakarta Sans (body), JetBrains Mono (dates/stack) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-paper text-ink antialiased selection:bg-ink selection:text-paper">
+  <body class="bg-paper text-ink antialiased selection:bg-accent selection:text-surface">
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

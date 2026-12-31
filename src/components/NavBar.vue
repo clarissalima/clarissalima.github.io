@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { Copy, Menu, Moon, Sun, X } from 'lucide-vue-next'
+import { Copy, Menu, X } from 'lucide-vue-next'
+import PixelIcons from '@/components/PixelIcons.vue'
 import { PROFILE } from '@/data/portfolio'
 import { useClipboard } from '@/composables/useClipboard'
 import { useTheme } from '@/composables/useTheme'
@@ -13,6 +14,7 @@ const isMobileMenuOpen = ref(false)
 const isScrolled = ref(false)
 
 const navLinks = [
+  { href: '#sobre', label: 'Sobre' },
   { href: '#projetos', label: 'Projetos' },
   { href: '#experiencia', label: 'Experiência' },
   { href: '#habilidades', label: 'Habilidades' },
@@ -28,7 +30,7 @@ function closeMobileMenu(): void {
 }
 
 function handleCopyEmail(): void {
-  void copyText(PROFILE.email, 'E-mail copiado para a área de transferência!')
+  void copyText(PROFILE.email, 'E-mail copiado!')
 }
 
 function handleKeydown(event: KeyboardEvent): void {
@@ -56,61 +58,64 @@ onBeforeUnmount(() => {
 <template>
   <a
     href="#conteudo-principal"
-    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-paper focus:shadow-lg"
+    class="font-pixel sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:border-2 focus:border-line-strong focus:bg-surface focus:px-4 focus:py-2 focus:text-xs focus:text-ink focus:shadow-lg"
   >
-    Pular para o conteúdo principal
+    Pular para o conteúdo
   </a>
 
   <header
-    class="sticky top-0 z-40 border-b transition-colors duration-200"
+    class="sticky top-0 z-40 border-b-2 transition-colors duration-200"
     :class="
       isScrolled
-        ? 'border-line bg-paper/92 backdrop-blur-md'
-        : 'border-line/70 bg-paper/85 backdrop-blur-sm'
+        ? 'border-line-strong/80 bg-paper/95 backdrop-blur-md'
+        : 'border-line bg-paper/90 backdrop-blur-sm'
     "
   >
-    <!-- Ultra-thin reading progress hairline -->
+    <!-- Golden farm progress bar -->
     <div
-      class="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-ink/80 transition-transform duration-100"
+      class="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-gold transition-transform duration-100"
       :style="{ transform: `scaleX(${scrollProgress.toFixed(4)})` }"
       aria-hidden="true"
     ></div>
 
-    <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-8">
+    <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-8">
       <a
         href="#inicio"
-        class="font-display text-lg font-medium tracking-tight text-ink transition-opacity hover:opacity-75"
+        class="inline-flex items-center gap-2 transition-opacity hover:opacity-80"
       >
-        {{ PROFILE.name }}
+        <PixelIcons name="sprout" :size="18" />
+        <span class="font-display text-lg font-medium tracking-tight text-ink">
+          {{ PROFILE.name }}
+        </span>
       </a>
 
-      <nav class="hidden items-center gap-8 md:flex" aria-label="Navegação principal">
+      <nav class="hidden items-center gap-6 lg:flex" aria-label="Navegação principal">
         <a
           v-for="link in navLinks"
           :key="link.href"
           :href="link.href"
-          class="text-sm font-medium text-muted underline-offset-8 transition-colors hover:text-ink hover:underline"
+          class="text-sm font-semibold text-muted underline-offset-8 transition-colors hover:text-accent hover:underline"
         >
           {{ link.label }}
         </a>
       </nav>
 
-      <div class="hidden items-center gap-2.5 md:flex">
+      <div class="hidden items-center gap-2.5 lg:flex">
         <button
           type="button"
-          class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-ink hover:text-ink"
+          class="pixel-btn inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-surface px-2.5 font-pixel text-[10px] text-ink"
           :aria-pressed="isDark"
-          :aria-label="isDark ? 'Ativar modo papel claro' : 'Ativar modo leitura noturna'"
-          :title="isDark ? 'Modo papel claro' : 'Modo leitura noturna'"
+          :aria-label="isDark ? 'Ativar modo fazendinha dia' : 'Ativar modo noite estrelada'"
+          :title="isDark ? 'Mudar para Dia' : 'Mudar para Noite'"
           @click="toggleTheme"
         >
-          <Sun v-if="isDark" class="h-4 w-4" aria-hidden="true" />
-          <Moon v-else class="h-4 w-4" aria-hidden="true" />
+          <PixelIcons :name="isDark ? 'sun' : 'moon'" :size="15" />
+          <span>{{ isDark ? 'Dia' : 'Noite' }}</span>
         </button>
 
         <button
           type="button"
-          class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-line-strong/80 bg-surface px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+          class="pixel-btn inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-surface-subtle px-3 py-2 font-pixel text-[10px] text-ink hover:bg-accent hover:text-[#FFFBF0]"
           @click="handleCopyEmail"
         >
           <Copy class="h-3.5 w-3.5" aria-hidden="true" />
@@ -118,28 +123,27 @@ onBeforeUnmount(() => {
         </button>
       </div>
 
-      <div class="flex items-center gap-1.5 md:hidden">
+      <div class="flex items-center gap-2 lg:hidden">
         <button
           type="button"
-          class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-ink hover:text-ink"
+          class="pixel-btn inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg bg-surface"
           :aria-pressed="isDark"
-          :aria-label="isDark ? 'Ativar modo papel claro' : 'Ativar modo leitura noturna'"
+          :aria-label="isDark ? 'Ativar modo fazendinha dia' : 'Ativar modo noite estrelada'"
           @click="toggleTheme"
         >
-          <Sun v-if="isDark" class="h-4 w-4" aria-hidden="true" />
-          <Moon v-else class="h-4 w-4" aria-hidden="true" />
+          <PixelIcons :name="isDark ? 'sun' : 'moon'" :size="16" />
         </button>
 
         <button
           type="button"
-          class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-transparent text-ink transition-colors hover:border-line hover:bg-surface"
+          class="pixel-btn inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg bg-surface text-ink"
           :aria-expanded="isMobileMenuOpen"
           aria-controls="menu-mobile"
           :aria-label="isMobileMenuOpen ? 'Fechar menu' : 'Abrir menu'"
           @click="toggleMobileMenu"
         >
-          <X v-if="isMobileMenuOpen" class="h-5 w-5" aria-hidden="true" />
-          <Menu v-else class="h-5 w-5" aria-hidden="true" />
+          <X v-if="isMobileMenuOpen" class="h-4 w-4" aria-hidden="true" />
+          <Menu v-else class="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
     </div>
@@ -155,15 +159,15 @@ onBeforeUnmount(() => {
       <nav
         v-if="isMobileMenuOpen"
         id="menu-mobile"
-        class="border-t border-line bg-surface px-5 py-4 md:hidden"
+        class="border-t-2 border-line bg-surface px-5 py-4 lg:hidden"
         aria-label="Navegação mobile"
       >
-        <div class="flex flex-col divide-y divide-line/70">
+        <div class="flex flex-col divide-y divide-line">
           <a
             v-for="link in navLinks"
             :key="link.href"
             :href="link.href"
-            class="py-3 text-sm font-medium text-ink transition-colors hover:text-accent"
+            class="py-3 text-sm font-semibold text-ink transition-colors hover:text-accent"
             @click="closeMobileMenu"
           >
             {{ link.label }}
@@ -172,7 +176,7 @@ onBeforeUnmount(() => {
 
         <button
           type="button"
-          class="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-ink px-4 py-2.5 text-xs font-medium text-paper transition-colors hover:bg-ink/90"
+          class="pixel-btn-primary mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2.5 font-pixel text-[11px]"
           @click="
             () => {
               handleCopyEmail()
@@ -197,7 +201,7 @@ onBeforeUnmount(() => {
       >
         <div
           v-if="isMobileMenuOpen"
-          class="fixed inset-x-0 top-16 bottom-0 z-30 bg-ink/25 backdrop-blur-[1px] md:hidden"
+          class="fixed inset-x-0 top-16 bottom-0 z-30 bg-black/35 backdrop-blur-[1px] lg:hidden"
           aria-hidden="true"
           @click="closeMobileMenu"
         ></div>
