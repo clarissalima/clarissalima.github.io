@@ -82,8 +82,8 @@ const activeBubble = computed(() => {
   return stationBubble.value
 })
 
-// Auto-invert tuxedo cat whenever Manual Night Mode is on OR when scrolling into dusk/night biomes!
-const useInvertedCat = computed(() => isDark.value || scrollProgress.value >= 0.54)
+// Switch cleanly from Tuxedo (Day) to vibrant Orange Tabby (Night mode & dark dusk/night biomes!)
+const isOrangeNightCat = computed(() => isDark.value || scrollProgress.value >= 0.54)
 
 // Single continuous cat from 0% to 100% — NEVER disappears!
 const catTopPercent = computed(() => 3 + scrollProgress.value * 86)
@@ -99,8 +99,8 @@ const ropeLineStyle = computed(() => ({
   height: `${catTopPercent.value.toFixed(2)}%`,
 }))
 
-const ropeColorA = computed(() => (useInvertedCat.value ? '#E6C27A' : '#B88B53'))
-const ropeColorB = computed(() => (useInvertedCat.value ? '#A8844A' : '#8C6239'))
+const ropeColorA = computed(() => (isOrangeNightCat.value ? '#E6C27A' : '#B88B53'))
+const ropeColorB = computed(() => (isOrangeNightCat.value ? '#A8844A' : '#8C6239'))
 
 const ropeBgStyle = computed(() => ({
   backgroundImage: `repeating-linear-gradient(180deg, ${ropeColorA.value} 0px, ${ropeColorA.value} 4px, ${ropeColorB.value} 4px, ${ropeColorB.value} 8px)`,
@@ -136,7 +136,11 @@ onBeforeUnmount(() => {
 <template>
   <!-- Continuous pixel rope + single tuxedo co-pilot cat traveling 0% → 100% without ever vanishing -->
   <aside
-    aria-label="Gatinho frajola copiloto descendo pela cordinha de leitura"
+    :aria-label="
+      isOrangeNightCat
+        ? 'Gatinho laranja copiloto descendo pela cordinha de leitura'
+        : 'Gatinho frajola copiloto descendo pela cordinha de leitura'
+    "
     class="pointer-events-none fixed top-16 right-1.5 bottom-5 z-30 flex w-9 flex-col items-center sm:right-3 sm:w-12 xl:right-6 xl:w-14"
   >
     <!-- Wooden pulley/hook mounted near top -->
@@ -149,8 +153,8 @@ onBeforeUnmount(() => {
       aria-hidden="true"
       class="relative z-10 -mt-[2px] shrink-0"
     >
-      <rect x="1" y="0" width="8" height="2" :fill="useInvertedCat ? '#8E6D49' : '#7D5430'" />
-      <rect x="3" y="2" width="4" height="3" :fill="useInvertedCat ? '#B89262' : '#A67847'" />
+      <rect x="1" y="0" width="8" height="2" :fill="isOrangeNightCat ? '#8E6D49' : '#7D5430'" />
+      <rect x="3" y="2" width="4" height="3" :fill="isOrangeNightCat ? '#B89262' : '#A67847'" />
       <rect x="4" y="3" width="2" height="3" :fill="ropeColorA" />
     </svg>
 
@@ -189,7 +193,7 @@ onBeforeUnmount(() => {
             :key="activeBubble"
             role="status"
             aria-live="polite"
-            class="pixel-panel-solid font-pixel pointer-events-none absolute right-0 max-w-[178px] px-2.5 py-1.5 text-right text-[9px] leading-snug text-ink sm:max-w-[235px] sm:text-[10px]"
+            class="pixel-panel-solid font-pixel pointer-events-none absolute right-0 max-w-[152px] px-2.5 py-1.5 text-right text-[8.5px] leading-snug text-ink sm:max-w-[240px] sm:text-[10px]"
             :class="catTopPercent < 20 ? 'top-full mt-2' : 'bottom-full mb-2'"
           >
             {{ activeBubble }}
@@ -201,16 +205,20 @@ onBeforeUnmount(() => {
           class="cursor-pointer rounded-full p-0.5 transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           :aria-label="
             scrollProgress >= 0.9
-              ? 'Gatinho frajola descansando no fim da cordinha — clique para interagir'
-              : 'Gatinho frajola descendo pela cordinha — clique para interagir'
+              ? isOrangeNightCat
+                ? 'Gatinho laranja descansando no fim da cordinha — clique para interagir'
+                : 'Gatinho frajola descansando no fim da cordinha — clique para interagir'
+              : isOrangeNightCat
+                ? 'Gatinho laranja descendo pela cordinha — clique para interagir'
+                : 'Gatinho frajola descendo pela cordinha — clique para interagir'
           "
-          title="Clique no frajola!"
+          :title="isOrangeNightCat ? 'Clique no gatinho laranja!' : 'Clique no frajola!'"
           @click="handleCatClick"
         >
           <div :class="[isHopping ? 'cat-hop' : scrollProgress < 0.04 ? 'gentle-bob' : '']">
             <PixelCat
               :pose="catPose"
-              :is-dark="useInvertedCat"
+              :is-dark="isOrangeNightCat"
               :size="52"
               class="h-8 w-8 sm:h-11 sm:w-11 xl:h-[52px] xl:w-[52px]"
             />

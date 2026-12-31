@@ -33,7 +33,7 @@ const { playClick } = useCozyAudio()
       </h1>
 
       <p
-        class="font-display hero-fade-up mb-7 max-w-[34ch] text-[clamp(1.2rem,2.1vw,1.65rem)] leading-[1.28] italic text-ink drop-shadow-[0_1px_0_rgba(245,238,219,0.8)] dark-hero-shadow"
+        class="font-display hero-fade-up mb-7 inline-block max-w-[34ch] rounded-xl bg-surface/72 px-3.5 py-2 text-[clamp(1.15rem,2vw,1.55rem)] leading-[1.3] italic text-ink backdrop-blur-[2px]"
         style="animation-delay: 110ms"
       >
         Engenheira de Software Full Stack construindo sistemas web, APIs REST e qualidade em produção.

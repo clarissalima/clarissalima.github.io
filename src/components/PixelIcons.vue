@@ -7,12 +7,13 @@ withDefaults(
     size?: number
   }>(),
   {
-    size: 16,
+    size: 18,
   },
 )
 </script>
 
 <template>
+  <!-- Crisp 16x16 Stardew-grade pixel icons with dark colored outlines & warm/cool hue-shifting -->
   <svg
     :width="size"
     :height="size"
@@ -26,84 +27,92 @@ withDefaults(
   >
     <!-- Sprout (Sobre Mim) -->
     <g v-if="name === 'sprout'">
-      <rect x="7" y="6" width="2" height="7" fill="#4E7A45" />
-      <rect x="3" y="4" width="4" height="3" fill="#6DA35C" />
-      <rect x="4" y="3" width="2" height="1" fill="#8BC478" />
-      <rect x="9" y="5" width="4" height="3" fill="#6DA35C" />
-      <rect x="10" y="4" width="2" height="1" fill="#8BC478" />
-      <rect x="4" y="12" width="8" height="2" fill="#8C6239" />
-      <rect x="5" y="11" width="6" height="1" fill="#A67A4B" />
+      <path d="M3 2H7V4H9V3H13V8H9V10H13V15H3V10H7V8H2V3H3Z" fill="#261C24" />
+      <rect x="7" y="6" width="2" height="6" fill="#46753E" />
+      <rect x="3" y="3" width="4" height="4" fill="#6AA852" />
+      <rect x="3" y="3" width="3" height="2" fill="#A2D665" />
+      <rect x="9" y="4" width="4" height="3" fill="#5E9949" />
+      <rect x="10" y="4" width="2" height="1" fill="#A2D665" />
+      <rect x="4" y="11" width="8" height="3" fill="#8C5934" />
+      <rect x="5" y="11" width="6" height="1" fill="#B87D4B" />
     </g>
 
-    <!-- Wooden Chest (Projetos & Cases) -->
+    <!-- Wooden Chest (Projetos) -->
     <g v-else-if="name === 'chest'">
-      <rect x="2" y="4" width="12" height="9" fill="#8C5B32" />
-      <rect x="3" y="5" width="10" height="3" fill="#B57B45" />
-      <rect x="3" y="9" width="10" height="3" fill="#9E6A3A" />
-      <rect x="2" y="8" width="12" height="1" fill="#5E3A1E" />
-      <rect x="7" y="7" width="2" height="3" fill="#E3B144" />
-      <rect x="7" y="7" width="1" height="1" fill="#F8DE8C" />
+      <rect x="1" y="3" width="14" height="11" fill="#281B24" />
+      <rect x="2" y="4" width="12" height="4" fill="#BD7D42" />
+      <rect x="2" y="4" width="12" height="1" fill="#DEA05E" />
+      <rect x="2" y="9" width="12" height="4" fill="#995E31" />
+      <rect x="2" y="8" width="12" height="1" fill="#4F2E1E" />
+      <rect x="6" y="6" width="4" height="4" fill="#281B24" />
+      <rect x="7" y="7" width="2" height="2" fill="#EBB644" />
+      <rect x="7" y="7" width="1" height="1" fill="#FFF0B0" />
     </g>
 
-    <!-- Open Book (Experiência & Formação) -->
+    <!-- Open Book (Experiência) -->
     <g v-else-if="name === 'book'">
-      <rect x="1" y="3" width="14" height="10" fill="#A64B3C" />
-      <rect x="2" y="4" width="5" height="8" fill="#FAF3E3" />
-      <rect x="9" y="4" width="5" height="8" fill="#FAF3E3" />
-      <rect x="7" y="4" width="2" height="8" fill="#7D362A" />
-      <rect x="3" y="6" width="3" height="1" fill="#B39B7E" />
-      <rect x="3" y="8" width="3" height="1" fill="#B39B7E" />
-      <rect x="10" y="6" width="3" height="1" fill="#B39B7E" />
-      <rect x="10" y="8" width="2" height="1" fill="#B39B7E" />
+      <rect x="0" y="2" width="16" height="12" fill="#281B24" />
+      <rect x="1" y="3" width="14" height="10" fill="#A64638" />
+      <rect x="2" y="4" width="5" height="8" fill="#FAF2DE" />
+      <rect x="9" y="4" width="5" height="8" fill="#FAF2DE" />
+      <rect x="7" y="4" width="2" height="8" fill="#6E2D26" />
+      <rect x="3" y="6" width="3" height="1" fill="#A68B6B" />
+      <rect x="3" y="8" width="3" height="1" fill="#A68B6B" />
+      <rect x="10" y="6" width="3" height="1" fill="#A68B6B" />
+      <rect x="10" y="8" width="2" height="1" fill="#A68B6B" />
+      <rect x="11" y="10" width="2" height="3" fill="#EBB644" />
     </g>
 
     <!-- Stardrop Star (Habilidades) -->
     <g v-else-if="name === 'star'">
-      <rect x="7" y="2" width="2" height="12" fill="#D69A2D" />
-      <rect x="2" y="6" width="12" height="3" fill="#D69A2D" />
-      <rect x="4" y="5" width="8" height="5" fill="#EBB64B" />
-      <rect x="6" y="4" width="4" height="7" fill="#EBB64B" />
-      <rect x="6" y="6" width="2" height="2" fill="#FFF0B8" />
-      <rect x="4" y="10" width="2" height="3" fill="#D69A2D" />
-      <rect x="10" y="10" width="2" height="3" fill="#D69A2D" />
+      <path d="M6 1H10V5H15V9H12V14H9V12H7V14H4V9H1V5H6Z" fill="#281B24" />
+      <rect x="7" y="2" width="2" height="10" fill="#D99826" />
+      <rect x="2" y="6" width="12" height="2" fill="#D99826" />
+      <rect x="5" y="5" width="6" height="6" fill="#F2BE46" />
+      <rect x="6" y="5" width="3" height="3" fill="#FFF1B5" />
+      <rect x="5" y="10" width="2" height="3" fill="#D99826" />
+      <rect x="9" y="10" width="2" height="3" fill="#D99826" />
     </g>
 
     <!-- Farm Mailbox (Contato) -->
     <g v-else-if="name === 'mailbox'">
-      <rect x="7" y="10" width="2" height="5" fill="#8C6239" />
-      <rect x="2" y="4" width="11" height="6" fill="#5D7D9E" />
-      <rect x="3" y="3" width="9" height="1" fill="#7BA0C4" />
-      <rect x="2" y="6" width="2" height="4" fill="#3F5B78" />
-      <rect x="11" y="2" width="2" height="5" fill="#C74E3E" />
-      <rect x="11" y="2" width="3" height="2" fill="#E36A58" />
-      <rect x="5" y="6" width="4" height="1" fill="#FAF3E3" />
+      <path d="M2 2H13V11H10V15H6V11H1V4H2Z" fill="#281B24" />
+      <rect x="7" y="10" width="2" height="4" fill="#8C5934" />
+      <rect x="2" y="4" width="10" height="6" fill="#54789E" />
+      <rect x="3" y="3" width="8" height="2" fill="#7CA5CC" />
+      <rect x="2" y="6" width="2" height="4" fill="#3B5675" />
+      <rect x="10" y="2" width="2" height="5" fill="#C9483B" />
+      <rect x="11" y="2" width="3" height="2" fill="#EB6C5B" />
+      <rect x="5" y="6" width="4" height="1" fill="#FAF2DE" />
     </g>
 
     <!-- Sun (Modo Dia) -->
     <g v-else-if="name === 'sun'">
-      <rect x="7" y="1" width="2" height="2" fill="#E3A52E" />
-      <rect x="7" y="13" width="2" height="2" fill="#E3A52E" />
-      <rect x="1" y="7" width="2" height="2" fill="#E3A52E" />
-      <rect x="13" y="7" width="2" height="2" fill="#E3A52E" />
-      <rect x="3" y="3" width="1" height="1" fill="#E3A52E" />
-      <rect x="12" y="3" width="1" height="1" fill="#E3A52E" />
-      <rect x="3" y="12" width="1" height="1" fill="#E3A52E" />
-      <rect x="12" y="12" width="1" height="1" fill="#E3A52E" />
-      <rect x="5" y="4" width="6" height="8" fill="#F0B941" />
-      <rect x="4" y="5" width="8" height="6" fill="#F0B941" />
-      <rect x="6" y="6" width="2" height="2" fill="#FFF0B8" />
+      <rect x="7" y="1" width="2" height="2" fill="#D99422" />
+      <rect x="7" y="13" width="2" height="2" fill="#D99422" />
+      <rect x="1" y="7" width="2" height="2" fill="#D99422" />
+      <rect x="13" y="7" width="2" height="2" fill="#D99422" />
+      <rect x="3" y="3" width="1" height="1" fill="#D99422" />
+      <rect x="12" y="3" width="1" height="1" fill="#D99422" />
+      <rect x="3" y="12" width="1" height="1" fill="#D99422" />
+      <rect x="12" y="12" width="1" height="1" fill="#D99422" />
+      <rect x="4" y="4" width="8" height="8" fill="#5E381E" />
+      <rect x="5" y="4" width="6" height="8" fill="#F2B83C" />
+      <rect x="4" y="5" width="8" height="6" fill="#F2B83C" />
+      <rect x="6" y="6" width="3" height="3" fill="#FFF2BA" />
     </g>
 
     <!-- Moon (Modo Noite) -->
     <g v-else>
-      <rect x="6" y="2" width="5" height="2" fill="#F4C553" />
-      <rect x="4" y="4" width="5" height="2" fill="#F4C553" />
-      <rect x="3" y="6" width="4" height="4" fill="#F4C553" />
-      <rect x="4" y="10" width="5" height="2" fill="#F4C553" />
-      <rect x="6" y="12" width="6" height="2" fill="#F4C553" />
-      <rect x="10" y="11" width="2" height="1" fill="#F4C553" />
-      <rect x="12" y="4" width="1" height="1" fill="#FFF2C2" />
-      <rect x="11" y="7" width="1" height="1" fill="#FFF2C2" />
+      <path d="M5 1H12V5H9V10H13V14H5V12H3V10H2V6H3V4H5Z" fill="#231D30" />
+      <rect x="6" y="2" width="5" height="2" fill="#F5C752" />
+      <rect x="4" y="4" width="5" height="2" fill="#F5C752" />
+      <rect x="3" y="6" width="4" height="4" fill="#F5C752" />
+      <rect x="4" y="10" width="5" height="2" fill="#F5C752" />
+      <rect x="6" y="12" width="6" height="2" fill="#F5C752" />
+      <rect x="5" y="5" width="2" height="3" fill="#FFF3C2" />
+      <rect x="12" y="4" width="1" height="1" fill="#FFF3C2" />
+      <rect x="11" y="7" width="1" height="1" fill="#FFF3C2" />
     </g>
   </svg>
 </template>

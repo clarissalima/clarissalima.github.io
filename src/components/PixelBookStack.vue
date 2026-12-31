@@ -6,16 +6,17 @@ withDefaults(
   }>(),
   {
     isDark: false,
-    size: 48,
+    size: 52,
   },
 )
 </script>
 
 <template>
+  <!-- Detailed 32x32 Stardew-grade stacked pixel books with crisp dark-plum outlines, gold bands & ribbon -->
   <svg
     :width="size"
     :height="size"
-    viewBox="0 0 24 24"
+    viewBox="0 0 32 32"
     fill="none"
     shape-rendering="crispEdges"
     xmlns="http://www.w3.org/2000/svg"
@@ -23,26 +24,38 @@ withDefaults(
     class="block select-none"
     :style="{ imageRendering: 'pixelated' }"
   >
-    <!-- Bottom book (Slate blue) -->
-    <rect x="2" y="18" width="20" height="4" :fill="isDark ? '#38577A' : '#2C4A6E'" />
-    <rect x="4" y="19" width="16" height="2" fill="#F2EDE1" />
-    <rect x="4" y="20" width="15" height="1" fill="#DED7C8" />
-    <rect x="2" y="18" width="2" height="4" :fill="isDark ? '#547AA5' : '#1E3552'" />
+    <!-- Bottom large leather tome (deep slate-blue) -->
+    <rect x="2" y="23" width="28" height="8" fill="#2A1D24" />
+    <rect x="3" y="24" width="26" height="6" :fill="isDark ? '#3E5E88' : '#2C4A6E'" />
+    <rect x="3" y="24" width="5" height="6" :fill="isDark ? '#547AA8' : '#3C628F'" />
+    <rect x="4" y="25" width="3" height="1" fill="#E8B84B" />
+    <rect x="4" y="28" width="3" height="1" fill="#E8B84B" />
+    <rect x="8" y="25" width="20" height="4" fill="#FAF2DF" />
+    <rect x="8" y="27" width="19" height="1" fill="#DFD2B8" />
+    <rect x="8" y="28" width="19" height="1" fill="#C9BA9E" />
 
-    <!-- Middle book (Terracotta) -->
-    <rect x="4" y="14" width="17" height="4" :fill="isDark ? '#B36A5B' : '#9B5344'" />
-    <rect x="6" y="15" width="14" height="2" fill="#F2EDE1" />
-    <rect x="6" y="16" width="13" height="1" fill="#DED7C8" />
-    <rect x="4" y="14" width="2" height="4" :fill="isDark ? '#C98374' : '#7A3E32'" />
+    <!-- Middle terracotta journal -->
+    <rect x="5" y="16" width="23" height="8" fill="#2A1D24" />
+    <rect x="6" y="17" width="21" height="6" :fill="isDark ? '#B86252' : '#A64B3C'" />
+    <rect x="6" y="17" width="4" height="6" :fill="isDark ? '#D17A68' : '#C4604D'" />
+    <rect x="7" y="18" width="2" height="1" fill="#F2CA5E" />
+    <rect x="7" y="21" width="2" height="1" fill="#F2CA5E" />
+    <rect x="10" y="18" width="16" height="4" fill="#FAF2DF" />
+    <rect x="10" y="20" width="15" height="1" fill="#DFD2B8" />
+    <rect x="10" y="21" width="15" height="1" fill="#C9BA9E" />
 
-    <!-- Top book (Sage moss) -->
-    <rect x="6" y="10" width="13" height="4" :fill="isDark ? '#66876B' : '#4D6B52'" />
-    <rect x="8" y="11" width="10" height="2" fill="#F2EDE1" />
-    <rect x="8" y="12" width="9" height="1" fill="#DED7C8" />
-    <rect x="6" y="10" width="2" height="4" :fill="isDark ? '#82A688' : '#39523D'" />
+    <!-- Top emerald meadow field-guide -->
+    <rect x="8" y="9" width="18" height="8" fill="#2A1D24" />
+    <rect x="9" y="10" width="16" height="6" :fill="isDark ? '#669460' : '#4E7A45'" />
+    <rect x="9" y="10" width="4" height="6" :fill="isDark ? '#7EB076' : '#659958'" />
+    <rect x="10" y="11" width="2" height="1" fill="#F2CA5E" />
+    <rect x="13" y="11" width="11" height="4" fill="#FAF2DF" />
+    <rect x="13" y="13" width="10" height="1" fill="#DFD2B8" />
 
-    <!-- Tiny bookmark ribbon peeking out -->
-    <rect x="13" y="12" width="2" height="3" fill="#D4A44A" />
-    <rect x="13" y="15" width="1" height="1" fill="#D4A44A" />
+    <!-- Trailing golden bookmark ribbon -->
+    <rect x="18" y="13" width="3" height="6" fill="#2A1D24" />
+    <rect x="19" y="13" width="2" height="5" fill="#E8B84B" />
+    <rect x="19" y="13" width="1" height="4" fill="#FCE292" />
+    <rect x="19" y="18" width="1" height="1" fill="#E8B84B" />
   </svg>
 </template>
