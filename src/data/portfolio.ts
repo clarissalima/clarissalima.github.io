@@ -21,8 +21,7 @@ export const PROFILE: Profile = {
     'Bacharela em Ciência da Computação (UFPB, 2026) com experiência no desenvolvimento ponta a ponta, manutenção e evolução de sistemas web em produção e APIs REST (TypeScript, JavaScript, Vue.js, PHP, Java e MySQL), além de vivência em observabilidade de alto volume/ultra baixa latência (B3, C++, Grafana), qualidade de software e usabilidade (RNP, Cypress) e segurança em integrações.',
   email: 'clarissa.lima65@gmail.com',
   githubUrl: 'https://github.com/clarissalima',
-  // Cole aqui a URL do seu perfil do LinkedIn para exibir o botão automaticamente.
-  linkedinUrl: '',
+  linkedinUrl: 'https://www.linkedin.com/in/clarissa-lima-583046211/',
   // Omitido da interface pública respeitando o commit "retira celular" (43b2b11).
   // Caso queira reativar futuramente, preencha com: 'https://wa.me/5583988860705'
   whatsappUrl: '',

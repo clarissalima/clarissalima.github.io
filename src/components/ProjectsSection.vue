@@ -39,10 +39,10 @@ function handleSelect(project: ProjectCase, event: MouseEvent): void {
 
 <template>
   <section id="projetos" class="scroll-mt-16 border-b border-line py-20 sm:py-24">
-    <div class="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+    <div v-reveal class="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
       <div>
         <p class="mb-2.5 font-mono text-[11px] font-medium tracking-[0.12em] text-subtle uppercase">
-          Trabalhos em destaque
+          01 · Trabalhos em destaque
         </p>
         <h2
           class="font-display text-3xl font-normal tracking-[-0.02em] text-ink sm:text-[2.35rem] sm:leading-[1.12]"
@@ -74,16 +74,24 @@ function handleSelect(project: ProjectCase, event: MouseEvent): void {
       </div>
     </div>
 
-    <div
-      :key="activeFilter"
-      class="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6"
+    <Transition
+      mode="out-in"
+      enter-active-class="transition duration-240 ease-[cubic-bezier(0.22,1,0.36,1)]"
+      enter-from-class="opacity-0 translate-y-2"
+      enter-to-class="opacity-100 translate-y-0"
+      leave-active-class="transition duration-140 ease-in"
+      leave-from-class="opacity-100 translate-y-0"
+      leave-to-class="opacity-0 -translate-y-1"
     >
+      <div
+        :key="activeFilter"
+        class="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6"
+      >
       <article
-        v-for="(project, idx) in filteredProjects"
+        v-for="project in filteredProjects"
         :key="project.id"
-        class="case-card reveal-item group flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 sm:p-8"
+        class="case-card group flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 sm:p-8"
         :class="isWideCard(project) ? 'md:col-span-2' : ''"
-        :style="{ animationDelay: `${idx * 45}ms` }"
       >
         <template v-if="isWideCard(project)">
           <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
@@ -210,6 +218,7 @@ function handleSelect(project: ProjectCase, event: MouseEvent): void {
           </div>
         </template>
       </article>
-    </div>
+      </div>
+    </Transition>
   </section>
 </template>

@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { Copy, Menu, X } from 'lucide-vue-next'
+import { Copy, Menu, Moon, Sun, X } from 'lucide-vue-next'
 import { PROFILE } from '@/data/portfolio'
 import { useClipboard } from '@/composables/useClipboard'
+import { useTheme } from '@/composables/useTheme'
+import { useScrollProgress } from '@/composables/useScrollProgress'
 
 const { copyText } = useClipboard()
+const { isDark, toggleTheme } = useTheme()
+const { scrollProgress } = useScrollProgress()
 const isMobileMenuOpen = ref(false)
 const isScrolled = ref(false)
 
@@ -62,9 +66,16 @@ onBeforeUnmount(() => {
     :class="
       isScrolled
         ? 'border-line bg-paper/92 backdrop-blur-md'
-        : 'border-line/60 bg-paper/85 backdrop-blur-sm'
+        : 'border-line/70 bg-paper/85 backdrop-blur-sm'
     "
   >
+    <!-- Ultra-thin reading progress hairline -->
+    <div
+      class="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-ink/80 transition-transform duration-100"
+      :style="{ transform: `scaleX(${scrollProgress.toFixed(4)})` }"
+      aria-hidden="true"
+    ></div>
+
     <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-8">
       <a
         href="#inicio"
@@ -84,7 +95,19 @@ onBeforeUnmount(() => {
         </a>
       </nav>
 
-      <div class="hidden items-center md:flex">
+      <div class="hidden items-center gap-2.5 md:flex">
+        <button
+          type="button"
+          class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-ink hover:text-ink"
+          :aria-pressed="isDark"
+          :aria-label="isDark ? 'Ativar modo papel claro' : 'Ativar modo leitura noturna'"
+          :title="isDark ? 'Modo papel claro' : 'Modo leitura noturna'"
+          @click="toggleTheme"
+        >
+          <Sun v-if="isDark" class="h-4 w-4" aria-hidden="true" />
+          <Moon v-else class="h-4 w-4" aria-hidden="true" />
+        </button>
+
         <button
           type="button"
           class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-line-strong/80 bg-surface px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
@@ -95,17 +118,30 @@ onBeforeUnmount(() => {
         </button>
       </div>
 
-      <button
-        type="button"
-        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-transparent text-ink transition-colors hover:border-line hover:bg-surface md:hidden"
-        :aria-expanded="isMobileMenuOpen"
-        aria-controls="menu-mobile"
-        :aria-label="isMobileMenuOpen ? 'Fechar menu' : 'Abrir menu'"
-        @click="toggleMobileMenu"
-      >
-        <X v-if="isMobileMenuOpen" class="h-5 w-5" aria-hidden="true" />
-        <Menu v-else class="h-5 w-5" aria-hidden="true" />
-      </button>
+      <div class="flex items-center gap-1.5 md:hidden">
+        <button
+          type="button"
+          class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-ink hover:text-ink"
+          :aria-pressed="isDark"
+          :aria-label="isDark ? 'Ativar modo papel claro' : 'Ativar modo leitura noturna'"
+          @click="toggleTheme"
+        >
+          <Sun v-if="isDark" class="h-4 w-4" aria-hidden="true" />
+          <Moon v-else class="h-4 w-4" aria-hidden="true" />
+        </button>
+
+        <button
+          type="button"
+          class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-transparent text-ink transition-colors hover:border-line hover:bg-surface"
+          :aria-expanded="isMobileMenuOpen"
+          aria-controls="menu-mobile"
+          :aria-label="isMobileMenuOpen ? 'Fechar menu' : 'Abrir menu'"
+          @click="toggleMobileMenu"
+        >
+          <X v-if="isMobileMenuOpen" class="h-5 w-5" aria-hidden="true" />
+          <Menu v-else class="h-5 w-5" aria-hidden="true" />
+        </button>
+      </div>
     </div>
 
     <Transition

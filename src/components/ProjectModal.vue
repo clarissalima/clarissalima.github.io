@@ -95,25 +95,34 @@ onBeforeUnmount(() => {
 <template>
   <Teleport to="body">
     <Transition
-      enter-active-class="transition duration-200 ease-out"
+      enter-active-class="transition duration-220 ease-out"
       enter-from-class="opacity-0"
       enter-to-class="opacity-100"
-      leave-active-class="transition duration-150 ease-in"
+      leave-active-class="transition duration-160 ease-in"
       leave-from-class="opacity-100"
       leave-to-class="opacity-0"
     >
       <div
         v-if="project"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-4 backdrop-blur-[3px] sm:p-6"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[4px] sm:p-6"
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-modal-title"
         @click="handleBackdropClick"
       >
-        <div
-          ref="dialogRef"
-          class="reveal-item flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
+        <Transition
+          appear
+          enter-active-class="transition duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          enter-from-class="opacity-0 translate-y-3 scale-[0.97]"
+          enter-to-class="opacity-100 translate-y-0 scale-100"
+          leave-active-class="transition duration-150 ease-in"
+          leave-from-class="opacity-100 scale-100"
+          leave-to-class="opacity-0 translate-y-2 scale-[0.98]"
         >
+          <div
+            ref="dialogRef"
+            class="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
+          >
           <div class="flex shrink-0 items-start justify-between gap-4 border-b border-line px-6 pt-6 pb-5 sm:px-9 sm:pt-8">
             <div>
               <p class="mb-2 flex items-center gap-2.5 font-mono text-[11px] font-medium tracking-[0.08em] text-subtle uppercase">
@@ -187,7 +196,8 @@ onBeforeUnmount(() => {
               </div>
             </div>
           </div>
-        </div>
+          </div>
+        </Transition>
       </div>
     </Transition>
   </Teleport>

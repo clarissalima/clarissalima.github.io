@@ -8,6 +8,7 @@ import SkillsSection from '@/components/SkillsSection.vue'
 import ContactSection from '@/components/ContactSection.vue'
 import AppFooter from '@/components/AppFooter.vue'
 import ProjectModal from '@/components/ProjectModal.vue'
+import ScrollCatRail from '@/components/ScrollCatRail.vue'
 import ToastNotification from '@/components/ToastNotification.vue'
 import type { ProjectCase } from '@/types/portfolio'
 
@@ -28,7 +29,7 @@ async function closeProjectModal(): Promise<void> {
 </script>
 
 <template>
-  <div class="min-h-screen bg-paper text-ink">
+  <div class="min-h-screen bg-paper text-ink transition-colors duration-250">
     <NavBar />
 
     <main id="conteudo-principal" class="mx-auto max-w-5xl px-5 sm:px-8">
@@ -41,6 +42,7 @@ async function closeProjectModal(): Promise<void> {
 
     <AppFooter />
 
+    <ScrollCatRail />
     <ProjectModal :project="selectedProject" @close="closeProjectModal" />
     <ToastNotification />
   </div>
