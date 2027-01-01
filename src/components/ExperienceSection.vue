@@ -18,8 +18,8 @@ function selectExperience(id: string): void {
 </script>
 
 <template>
-  <!-- Station 03 (RIGHT .flip): Compact Trajectory Journal; Twilight Lantern Forest shines on LEFT! -->
-  <section id="experiencia" class="world-station world-station-flip scroll-mt-12">
+  <!-- Station 03 (RIGHT .flip, top-anchored): Compact Trajectory Journal; Twilight Lantern Forest shines on LEFT! -->
+  <section id="experiencia" class="world-station world-station-flip world-station-anchored scroll-mt-12">
     <div v-reveal class="station-panel-wide pixel-panel p-5 sm:p-7">
       <div class="mb-4 flex items-center justify-between gap-3">
         <div class="inline-flex items-center gap-2">
@@ -65,20 +65,12 @@ function selectExperience(id: string): void {
         </button>
       </div>
 
-      <!-- Active Role Detail Card -->
-      <Transition
-        mode="out-in"
-        enter-active-class="transition duration-180 ease-out"
-        enter-from-class="opacity-0 translate-y-1"
-        enter-to-class="opacity-100 translate-y-0"
-        leave-active-class="transition duration-110 ease-in"
-        leave-from-class="opacity-100"
-        leave-to-class="opacity-0"
+      <!-- Always-mounted Active Role Detail Card (fixed min-height -> zero layout jump!) -->
+      <article
+        class="mb-5 min-h-[258px] rounded-xl border-2 border-line bg-paper/95 p-4 sm:min-h-[236px] sm:p-5"
+        aria-live="polite"
       >
-        <article
-          :key="activeExperience.id"
-          class="mb-5 rounded-xl border-2 border-line bg-paper/95 p-4 sm:p-5"
-        >
+        <div :key="activeExperience.id" class="panel-swap">
           <div class="mb-2 flex flex-col justify-between gap-1.5 sm:flex-row sm:items-baseline">
             <h3 class="text-base font-bold tracking-tight text-ink">
               {{ activeExperience.company }}
@@ -107,8 +99,8 @@ function selectExperience(id: string): void {
               <span>{{ highlight }}</span>
             </li>
           </ul>
-        </article>
-      </Transition>
+        </div>
+      </article>
 
       <!-- Always-visible Academic & Community Footer -->
       <div class="rounded-xl border border-line bg-surface-subtle/60 p-4">

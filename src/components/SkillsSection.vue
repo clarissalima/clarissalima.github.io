@@ -20,8 +20,8 @@ function selectTab(id: SkillTabId): void {
 </script>
 
 <template>
-  <!-- Station 04 (LEFT): Compact Stack Panel; Interactive Starry Sky & Stardrop Constellation shine on RIGHT! -->
-  <section id="habilidades" class="world-station scroll-mt-12">
+  <!-- Station 04 (LEFT, top-anchored): Compact Stack Panel; Interactive Starry Sky & Stardrop Constellation shine on RIGHT! -->
+  <section id="habilidades" class="world-station world-station-anchored scroll-mt-12">
     <div v-reveal class="station-panel-wide pixel-panel p-4 sm:p-6">
       <div class="mb-4 flex flex-col gap-3 border-b border-line pb-3.5">
         <div class="flex items-center justify-between gap-3">
@@ -63,46 +63,36 @@ function selectTab(id: SkillTabId): void {
         </div>
       </div>
 
-      <Transition
-        mode="out-in"
-        enter-active-class="transition duration-200 ease-out"
-        enter-from-class="opacity-0 translate-y-1.5"
-        enter-to-class="opacity-100 translate-y-0"
-        leave-active-class="transition duration-120 ease-in"
-        leave-from-class="opacity-100"
-        leave-to-class="opacity-0"
+      <div
+        :key="activeTab"
+        class="panel-swap grid grid-cols-1 gap-3"
+        :class="visibleGroups.length > 1 ? 'sm:grid-cols-2' : ''"
       >
         <div
-          :key="activeTab"
-          class="grid grid-cols-1 gap-3"
-          :class="visibleGroups.length > 1 ? 'sm:grid-cols-2' : ''"
+          v-for="group in visibleGroups"
+          :key="group.id"
+          class="rounded-xl border border-line bg-paper/90 p-3 sm:p-3.5"
         >
-          <div
-            v-for="group in visibleGroups"
-            :key="group.id"
-            class="rounded-xl border border-line bg-paper/90 p-3 sm:p-3.5"
-          >
-            <div class="mb-2 flex items-baseline justify-between gap-2">
-              <h3 class="font-display text-sm font-medium text-ink sm:text-[0.98rem]">
-                {{ group.title }}
-              </h3>
-              <span class="font-pixel text-[9px] text-subtle tabular-nums">
-                {{ group.index }}
-              </span>
-            </div>
-
-            <ul class="flex flex-wrap gap-1">
-              <li
-                v-for="item in group.items"
-                :key="item"
-                class="rounded border border-line-strong/55 bg-surface px-1.5 py-0.5 text-[10.5px] font-semibold text-ink"
-              >
-                {{ item }}
-              </li>
-            </ul>
+          <div class="mb-2 flex items-baseline justify-between gap-2">
+            <h3 class="font-display text-sm font-medium text-ink sm:text-[0.98rem]">
+              {{ group.title }}
+            </h3>
+            <span class="font-pixel text-[9px] text-subtle tabular-nums">
+              {{ group.index }}
+            </span>
           </div>
+
+          <ul class="flex flex-wrap gap-1">
+            <li
+              v-for="item in group.items"
+              :key="item"
+              class="rounded border border-line-strong/55 bg-surface px-1.5 py-0.5 text-[10.5px] font-semibold text-ink"
+            >
+              {{ item }}
+            </li>
+          </ul>
         </div>
-      </Transition>
+      </div>
     </div>
   </section>
 </template>

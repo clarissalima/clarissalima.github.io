@@ -730,11 +730,15 @@ function onWorldClick(event: MouseEvent): void {
         playCluck()
         triggerCatReaction('♥ moinho turbo!')
         break
-      case 'pond':
-        interactions.spawnPondSplash(vx, Math.max(hit.y + 12, vy))
+      case 'pond': {
+        const pondCenter = hit.x + hit.w * 0.5
+        const jumpDir = vx > pondCenter + 4 ? -1 : 1
+        const waterY = Math.max(hit.y + 18, Math.min(hit.y + 28, vy))
+        interactions.spawnPondSplash(vx, waterY, jumpDir)
         playSplash()
         triggerCatReaction('splash! peixinho!')
         break
+      }
       case 'barn':
         interactions.spawnBarnFlock(cx, hit.y + 24)
         playSparkle()

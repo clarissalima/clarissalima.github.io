@@ -28,8 +28,11 @@ interface RippleParticle {
 interface FishJump {
   startX: number
   baseY: number
+  dir: 1 | -1
   age: number
   duration: number
+  landedSplash: boolean
+  tailDropTick: number
 }
 
 interface BurstParticle {
@@ -51,6 +54,97 @@ interface ShootingStar {
   vy: number
   life: number
   maxLife: number
+}
+
+/**
+ * Crisp 16-bit Stardew Valley Golden Koi / Sunfish pixel sprites (1x art pixels, zero blur!).
+ * Hand-crafted across 3 distinct leap phases (rising -> crest -> diving) so the silhouette
+ * immediately reads as a fish with V-forked tail, dorsal/ventral fins, gill arc & bright eye.
+ */
+const FISH_PALETTE: Record<string, string> = {
+  O: '#261A24', // Dark plum outline (matches valleyPainter, never pure black)
+  D: '#B84422', // Deep coral-orange lower shade
+  M: '#F0822E', // Vibrant koi-orange midtone
+  H: '#FFC44D', // Sunlit golden dorsal highlight
+  B: '#FFF2CC', // Warm cream belly & fin tips
+  E: '#FFFDF5', // Bright white eye sclera
+  P: '#18121E', // Crisp dark pupil
+  G: '#8A2E1A', // Curved gill accent
+}
+
+// Phase 1 (t < 0.32): Leaping UP-RIGHT out of the brook (15x12)
+const FISH_RISING = [
+  '.........OOO...',
+  '.......OOHHMO..',
+  '.....OOHHMEMO..',
+  '....OHHMMPMMO..',
+  '...OHHMGMBBMO..',
+  '..OOHMMMMBBO...',
+  '..ODMMMBBBO....',
+  '.OODMMBBO......',
+  'OBMOODDO.......',
+  'OMO.OMBO.......',
+  '.O..OBMO.......',
+  '.....OO........',
+]
+
+// Phase 2 (0.32 <= t <= 0.68): Sleek horizontal crest at apex (16x9)
+const FISH_CREST = [
+  '......OOOO......',
+  '.OO..OHHBMOO....',
+  'OBMOOHHHHMMMO...',
+  'OMMOOHHMMMMEMO..',
+  '.OOMMMMGMMMPMO..',
+  '.OOMMMMMMMMBMO..',
+  'OMMOODMBBBBBO...',
+  'OBMO..OODDDMO...',
+  '.OO....OOOOO....',
+]
+
+// Phase 3 (t > 0.68): Diving DOWN-RIGHT nose-first back into the water (15x12)
+const FISH_DIVING = [
+  '.OO............',
+  'OBMO.OO........',
+  'OMMOOBMO.......',
+  '.OODMMO........',
+  '..OHHMMMOO.....',
+  '...OHHHMMMO....',
+  '...OOMMGMMMO...',
+  '....OOBMMMEMO..',
+  '.....OOBMMPMO..',
+  '......OOBMMMO..',
+  '........OOMO...',
+  '.........OO....',
+]
+
+function drawFishSprite(
+  ctx: CanvasRenderingContext2D,
+  grid: string[],
+  cx: number,
+  cy: number,
+  dir: 1 | -1,
+  waterlineY: number,
+): void {
+  const h = grid.length
+  const w = grid[0].length
+  const left = Math.round(cx - w / 2)
+  const top = Math.round(cy - h / 2)
+
+  for (let row = 0; row < h; row++) {
+    const py = top + row
+    // Clip cleanly below the pond surface so the fish emerges from & submerges into the water
+    if (py > waterlineY) continue
+    const line = grid[row]
+    for (let col = 0; col < w; col++) {
+      const ch = line[col]
+      if (ch === '.') continue
+      const color = FISH_PALETTE[ch]
+      if (!color) continue
+      const px = dir === 1 ? left + col : left + (w - 1 - col)
+      ctx.fillStyle = color
+      ctx.fillRect(px, py, 1, 1)
+    }
+  }
 }
 
 export class WorldInteractionEngine {
@@ -78,35 +172,42 @@ export class WorldInteractionEngine {
     }
   }
 
-  spawnPondSplash(x: number, y: number): void {
+  private emitWaterSplash(x: number, y: number, count: number): void {
     for (let i = 0; i < 3; i++) {
       this.ripples.push({
         x,
         y,
-        r: 2 + i * 4,
-        maxR: 26 + i * 6,
+        r: 2 + i * 3,
+        maxR: 20 + i * 6,
       })
     }
-    this.fishes.push({
-      startX: x - 10,
-      baseY: y,
-      age: 0,
-      duration: 0.9,
-    })
-    for (let i = 0; i < 8; i++) {
-      const spread = (i - 3.5) * 8
+    for (let i = 0; i < count; i++) {
+      const spread = (i - (count - 1) / 2) * 7
       this.bursts.push({
-        x,
-        y,
+        x: x + (i - count / 2) * 1.2,
+        y: y - 1,
         vx: spread,
-        vy: -26 - (i % 3) * 8,
-        color: i % 2 === 0 ? '#D9F3FA' : '#85C4E0',
+        vy: -24 - (i % 3) * 7,
+        color: i % 2 === 0 ? '#E8FAFF' : '#7BC2E3',
         life: 0,
-        maxLife: 0.65,
-        size: 2,
-        gravity: 78,
+        maxLife: 0.58,
+        size: i % 3 === 0 ? 2 : 1,
+        gravity: 82,
       })
     }
+  }
+
+  spawnPondSplash(x: number, y: number, dir: 1 | -1 = 1): void {
+    this.emitWaterSplash(x, y, 8)
+    this.fishes.push({
+      startX: x,
+      baseY: y,
+      dir,
+      age: 0,
+      duration: 1.08,
+      landedSplash: false,
+      tailDropTick: 0,
+    })
   }
 
   spawnBarnFlock(x: number, y: number): void {
@@ -200,12 +301,39 @@ export class WorldInteractionEngine {
     })
 
     this.ripples = this.ripples.filter((r) => {
-      r.r += dt * 24
+      r.r += dt * 22
       return r.r < r.maxR
     })
 
     this.fishes = this.fishes.filter((f) => {
       f.age += dt
+      const t = Math.min(1, f.age / f.duration)
+
+      // Shed crisp glistening water droplets along the leaping arc
+      f.tailDropTick += dt
+      if (f.tailDropTick >= 0.14 && t > 0.08 && t < 0.84) {
+        f.tailDropTick = 0
+        const fx = f.startX + f.dir * t * 34
+        const fy = f.baseY - Math.sin(t * Math.PI) * 26
+        this.bursts.push({
+          x: fx - f.dir * 5,
+          y: fy + 2,
+          vx: -f.dir * 4,
+          vy: 4,
+          color: '#E8FAFF',
+          life: 0,
+          maxLife: 0.38,
+          size: 1,
+          gravity: 65,
+        })
+      }
+
+      // Trigger crisp re-entry splash + concentric ripples when diving back into the pond!
+      if (!f.landedSplash && t >= 0.88) {
+        f.landedSplash = true
+        this.emitWaterSplash(f.startX + f.dir * 32, f.baseY, 7)
+      }
+
       return f.age < f.duration
     })
 
@@ -238,19 +366,14 @@ export class WorldInteractionEngine {
       ctx.fillRect(Math.round(r.x - rx * 0.6), Math.round(r.y + ry), Math.max(2, Math.round(rx * 1.2)), 1)
     }
 
-    // 2. Jumping golden pixel fish
+    // 2. Jumping 16-bit Stardew golden koi / sunfish (3 crisp pixel-art leap poses!)
     for (const f of this.fishes) {
-      const t = f.age / f.duration
-      const fx = Math.round(f.startX + t * 22)
-      const fy = Math.round(f.baseY - Math.sin(t * Math.PI) * 20)
-      ctx.fillStyle = '#B85426'
-      ctx.fillRect(fx - 1, fy - 1, 7, 5)
-      ctx.fillStyle = '#F29A38'
-      ctx.fillRect(fx, fy, 5, 3)
-      ctx.fillStyle = '#FFF0B0'
-      ctx.fillRect(fx + 1, fy, 2, 1)
-      ctx.fillStyle = '#F29A38'
-      ctx.fillRect(fx - 2, fy, 2, 3)
+      const t = Math.min(1, f.age / f.duration)
+      const fx = f.startX + f.dir * t * 34
+      // Starts slightly submerged and arcs cleanly above baseY before diving back in
+      const fy = f.baseY + 2 - Math.sin(t * Math.PI) * 26
+      const sprite = t < 0.32 ? FISH_RISING : t <= 0.68 ? FISH_CREST : FISH_DIVING
+      drawFishSprite(ctx, sprite, fx, fy, f.dir, Math.round(f.baseY + 1))
     }
 
     // 3. Pixel Stardew hearts (5x5 pixel heart)
